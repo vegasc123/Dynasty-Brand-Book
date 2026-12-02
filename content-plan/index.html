@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Dynasty Content Plan</title>
-<link rel="icon" href="../logos/DC_Mark_Gold.png">
+<link rel="icon" href="/logos/DC_Mark_Gold.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@700;800;900&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@500;600&display=swap">
@@ -177,7 +177,7 @@ section{border-bottom:1px solid var(--line)}
 </head>
 <body>
 <header class="bar"><div class="wrap">
-  <a href="#cover" aria-label="Top"><img src="../logos/DC_Logo_Reverse_White.png" alt="Dynasty Custom"></a>
+  <a href="#cover" aria-label="Top"><img src="/logos/DC_Logo_Reverse_White.png" alt="Dynasty Custom"></a>
   <nav id="nav">
     <a href="#purpose">Purpose</a><a href="#december">December</a><a href="#january">January</a>
     <a href="#seg-P">Print Shop</a><a href="#seg-T">Team Sports</a><a href="#seg-L">Lacrossewear</a>
@@ -191,7 +191,7 @@ section{border-bottom:1px solid var(--line)}
 <script>
 (function(){
 const POSTS = JSON.parse(document.getElementById('data').textContent);
-const M = 'media/';
+const M = '/content-plan/media/';
 const SEG = {
   P:{name:'Print Shop', sub:'Services and calls to action'},
   T:{name:'Team Sports', sub:'Uniforms, soccer kits, videos and Dynasty UV'},
@@ -310,7 +310,7 @@ for (const s of ['P','T','L']){
   if (ca) parts.push(`${ca} carousel${ca > 1 ? 's' : ''}`); if (vi) parts.push(`${vi} videos`);
   h += `<section id="seg-${s}" class="slide divider ${s}"><div class="bg" aria-hidden="true">${SEG[s].name.split(' ')[0]}</div><div class="wrap">
     <div class="kicker reveal">Segment</div>
-    ${s === 'L' ? '<img class="reveal" src="../logos/LW_Mark_White.png" alt="">' : ''}
+    ${s === 'L' ? '<img class="reveal" src="/logos/LW_Mark_White.png" alt="">' : ''}
     <h2 class="big reveal">${SEG[s].name}</h2>
     <div class="sub reveal">${SEG[s].sub}</div>
     <div class="count kicker reveal">${parts.join(' · ')}</div>
