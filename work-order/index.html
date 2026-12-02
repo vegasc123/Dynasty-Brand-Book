@@ -1,0 +1,338 @@
+<!doctype html><html><head><meta charset=utf8><meta name="robots" content="noindex,nofollow"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Dynasty Work Order</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@500;700;800;900&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a shop-floor production ticket shown to the boss
+   IDEA the printed traveler that rides with a job through the factory
+   PICTURE the letter-size sheet itself, full size, live per department
+   COLOUR brand black + Dynasty yellow; department code colours for sorting
+   TYPE Roboto Condensed display + Roboto + Roboto Mono (brand system)
+   LAYOUT modest title + department switch, the sheet, then implementation notes */
+:root{color-scheme:light dark;--bg:light-dark(#F6F5F1,#121212);--ink:light-dark(#141414,#EDEBE6);--muted:light-dark(#5C5E62,#A3A19B);--line:light-dark(#DAD8D2,#2E2E2E);--surface:light-dark(#fff,#1B1B1B);--gold:#FFCC00}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Roboto,"Helvetica Neue",Arial,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font:900 clamp(32px,5vw,48px)/1.05 "Roboto Condensed","Arial Narrow",sans-serif;letter-spacing:-.02em;margin:0 0 8px}
+h2{font:800 30px/1.1 "Roboto Condensed","Arial Narrow",sans-serif;margin:0 0 12px}
+h3{font:700 19px/1.2 "Roboto Condensed","Arial Narrow",sans-serif;margin:24px 0 6px}
+.lede{color:var(--muted);max-width:66ch;margin:0 0 20px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.tabs button{font:700 16px "Roboto Condensed",sans-serif;padding:10px 16px;min-height:44px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:6px;cursor:pointer;display:flex;gap:10px;align-items:center}
+.tabs button i{width:14px;height:14px;border-radius:3px;display:block}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.stage{position:relative}
+.stage .sheet{position:absolute;top:0;left:0;transform-origin:0 0;box-shadow:0 1px 3px rgba(0,0,0,.18),0 12px 32px rgba(0,0,0,.10)}
+.small{font-size:14px;color:var(--muted)}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 40px}
+.notes p,.notes li{max-width:66ch}
+.scroll{overflow-x:auto}
+table.map{border-collapse:collapse;width:100%;font-size:15px}
+table.map th,table.map td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+table.map th{font:600 13px "Roboto Mono",monospace;color:var(--muted)}
+table.map code{font:500 13px "Roboto Mono",monospace;overflow-wrap:anywhere}
+@media(max-width:600px){table.map{font-size:13px}table.map th,table.map td{padding:6px 4px}}
+
+/* ---------- the sheet: fixed letter size, always white paper ---------- */
+.sheet{width:816px;height:1056px;background:#fff;color:#111;padding:30px 34px 24px;display:flex;flex-direction:column;gap:10px;font:11px/1.35 Roboto,Arial,sans-serif;color-scheme:light;overflow:hidden;position:relative}
+.sheet .cond{font-family:"Roboto Condensed","Arial Narrow",sans-serif}
+.sheet .mono{font-family:"Roboto Mono",Consolas,monospace}
+.lbl{font:600 8.5px "Roboto Mono",monospace;text-transform:uppercase;letter-spacing:.08em;color:#55575c}
+.hd{display:grid;grid-template-columns:1fr auto;background:#000;color:#fff;height:78px;margin:-30px -34px 0;padding-left:34px}
+.hd .l{display:flex;align-items:center;gap:22px}
+.hd .l svg{height:30px;width:auto}
+.hd .t{border-left:1px solid #444;padding-left:20px}
+.hd .t b{display:block;font:900 26px/1 "Roboto Condensed",sans-serif;letter-spacing:.01em}
+.hd .t span{font:500 9px "Roboto Mono",monospace;letter-spacing:.1em;color:#bbb;text-transform:uppercase}
+.dept{display:flex;flex-direction:column;justify-content:center;align-items:flex-end;padding:0 34px 0 40px;min-width:230px;clip-path:polygon(28px 0,100% 0,100% 100%,0 100%)}
+.dept b{font:900 42px/1 "Roboto Condensed",sans-serif;letter-spacing:-.01em}
+.dept span{font:700 10px "Roboto Mono",monospace;letter-spacing:.12em;text-transform:uppercase;margin-top:4px}
+.top{display:grid;grid-template-columns:1fr 196px 92px;gap:16px;align-items:stretch}
+.prod .g{font:800 24px/1.05 "Roboto Condensed",sans-serif;margin:3px 0 4px}
+.prod .s{font-size:12px;color:#333}
+.ids{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:4px 22px;margin-top:10px}
+.ids div b{display:block;font:600 17px/1.1 "Roboto Mono",monospace}
+.ids div:first-child b{font-size:22px}
+.due{border:2.5px solid #000;display:flex;flex-direction:column;justify-content:center;padding:8px 12px;position:relative}
+.due .d{font:900 40px/.95 "Roboto Condensed",sans-serif;letter-spacing:-.01em}
+.due .w{font:800 16px "Roboto Condensed",sans-serif;text-transform:uppercase}
+.due .w em{font-style:normal;background:#000;color:#fff;padding:1px 6px;margin-left:6px;font-size:12px;vertical-align:2px}
+.qr{display:flex;flex-direction:column;align-items:center;gap:4px}
+.qr .box{width:88px;height:88px}
+.qr .box svg{width:100%;height:100%;display:block}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{font:700 9px "Roboto Mono",monospace;letter-spacing:.06em;text-transform:uppercase;padding:3px 7px;border:1.5px solid #000}
+.chip.warn{background:#000;color:#FFCC00}
+.info{display:grid;grid-template-columns:1fr 1fr 1.25fr;border-top:2px solid #000;border-bottom:1px solid #ccc}
+.info>div{padding:8px 12px 9px 0}
+.info>div+div{padding-left:12px;border-left:1px solid #ddd}
+.info p{margin:3px 0 0;font-size:10.5px;line-height:1.4}
+.info p strong{font-size:12px}
+.tl{display:grid;grid-template-columns:repeat(4,1fr);margin-top:7px;position:relative}
+.tl:before{content:"";position:absolute;left:5px;right:12%;top:5px;height:2px;background:#000}
+.tl div{position:relative;padding-top:15px;font-size:9px;color:#444}
+.tl div:before{content:"";position:absolute;top:0;left:0;width:8px;height:8px;border:2px solid #000;background:#fff;border-radius:50%}
+.tl div.on:before{background:#000}
+.tl div.key:before{background:var(--dc);border-color:#000}
+.tl div b{display:block;font:600 11px "Roboto Mono",monospace;color:#111}
+.sec{display:flex;align-items:baseline;gap:10px;border-bottom:2px solid #000;padding-bottom:3px;margin-bottom:6px}
+.sec h4{margin:0;font:800 14px/1 "Roboto Condensed",sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.sec .n{display:inline-grid;place-items:center;width:18px;height:18px;background:var(--dc);color:var(--dct);font:700 10px "Roboto Mono",monospace}
+.sec .r{margin-left:auto}
+table.sz{border-collapse:collapse;width:100%;table-layout:fixed}
+table.sz th,table.sz td{border:1px solid #bbb;text-align:center;padding:3px 2px}
+table.sz th{font:700 10px "Roboto Mono",monospace;background:#f1f1f1}
+table.sz th:first-child,table.sz td:first-child{text-align:left;padding-left:8px;width:118px}
+table.sz td.q{font:700 22px/1.1 "Roboto Condensed",sans-serif}
+table.sz td.tot,table.sz th.tot{background:#000;color:#fff;border-color:#000}
+table.sz td.tot{font-size:24px}
+table.sz tr.chk td{height:24px}
+table.sz tr.chk td:first-child{font:600 8.5px "Roboto Mono",monospace;text-transform:uppercase;letter-spacing:.06em;color:#55575c}
+.mid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mock{border:1px solid #ccc;height:156px;display:grid;grid-template-columns:1fr 1fr;position:relative}
+.mock figure{margin:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:6px 6px 8px}
+.mock figure+figure{border-left:1px dashed #ccc}
+.mock svg{width:100%;height:118px}
+.mock figcaption{font:700 9px "Roboto Mono",monospace;letter-spacing:.08em;text-transform:uppercase}
+.mock .tag{position:absolute;left:6px;top:5px;font:500 8px "Roboto Mono",monospace;color:#888}
+.ps{display:grid;grid-template-columns:1fr 1fr;border:1px solid #bbb;height:156px;grid-auto-rows:1fr}
+.ps div{padding:4px 7px;border-bottom:1px solid #ddd;display:flex;flex-direction:column;justify-content:space-between}
+.ps div:nth-child(odd){border-right:1px solid #ddd}
+.ps div i{font-style:normal;font-size:8.5px;color:#888;align-self:flex-end}
+table.em{border-collapse:collapse;width:100%}
+table.em th{font:600 8.5px "Roboto Mono",monospace;text-transform:uppercase;letter-spacing:.06em;color:#55575c;text-align:left;padding:3px 6px;border-bottom:1px solid #000}
+table.em td{padding:4px 6px;border-bottom:1px solid #ddd;font-size:11.5px;vertical-align:middle}
+table.em td.k{font:700 13px "Roboto Mono",monospace}
+table.em td.m{font-weight:700}
+table.em .fill{display:inline-block;min-width:62px;border-bottom:1px solid #999;height:14px}
+table.em .art{width:34px;height:38px;background:#1d2d50;display:grid;place-items:center;color:#fff;font:700 7px "Roboto Mono",monospace}
+.st{font:700 9px "Roboto Mono",monospace;text-transform:uppercase;padding:2px 6px;background:#000;color:#FFCC00;white-space:nowrap}
+.qc{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid #bbb}
+.qc div{padding:5px 7px 4px;border-right:1px solid #ddd;display:flex;flex-direction:column;gap:10px}
+.qc div:last-child{border-right:0}
+.qc .h{display:flex;gap:6px;align-items:center;font:700 11px "Roboto Condensed",sans-serif;text-transform:uppercase}
+.qc .h:before{content:"";width:11px;height:11px;border:1.5px solid #000;flex:none}
+.qc .f{display:flex;justify-content:space-between;font:500 8px "Roboto Mono",monospace;color:#888;border-top:1px solid #bbb;padding-top:2px}
+.nt{border:1px solid #bbb;flex:1;min-height:40px;padding:5px 8px;background:repeating-linear-gradient(#fff 0 17px,#e6e6e6 17px 18px);background-position:0 14px}
+.ft{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:end;border-top:1px solid #000;padding-top:6px;font-size:7.5px;line-height:1.35;color:#555}
+.ft .m{font:500 8px "Roboto Mono",monospace;text-align:right;color:#333;white-space:nowrap}
+.edge{position:absolute;right:0;top:78px;bottom:0;width:10px;background:var(--dc)}
+@page{size:letter;margin:0}
+@media print{body{background:#fff}.noprint{display:none!important}.band{padding:0}.stage{height:auto!important}.stage .sheet{position:static;transform:none!important;box-shadow:none}}
+</style>
+
+<div class="band noprint" style="padding-bottom:12px">
+  <div class="wrap">
+    <p class="noprint" style="margin:0 0 12px"><a href="/" style="font:600 13px 'Roboto Mono',monospace;color:inherit">&larr; Dynasty brand book</a></p><h1>Production work order, standardized</h1>
+    <p class="lede">One sheet for every department. Same layout, same order of information; only the department code, its colour edge and the settings block change. Shown with job 248782 from the current sheet.</p>
+    <div class="tabs" id="tabs" role="group" aria-label="Department"></div>
+  </div>
+</div>
+
+<div class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="stage" id="stage">
+      <div class="sheet" id="sheet">
+        <div class="hd">
+          <div class="l">
+            <svg aria-label="Dynasty" viewBox="0 0 1215 238"><path d="M503.821 51.0312L463.559 112.181L439.358 51.0312H404.377L444.638 141.876L438.698 186.968H468.949L474.779 141.876L539.242 51.0312H503.821Z" fill="#FFFFFF"/><path d="M1179.58 51.0312L1139.32 112.181L1115.12 51.0312H1080.13L1120.4 141.876L1114.46 186.968H1144.71L1150.54 141.876L1215 51.0312H1179.58Z" fill="#FFFFFF"/><path d="M641.766 51.0312L630.656 136.377L578.734 51.0312H548.483L530.772 186.968H560.913L572.134 101.513L623.946 186.968H654.197L672.018 51.0312H641.766Z" fill="#FFFFFF"/><path d="M894.557 107.56C900.937 109.21 906.767 111.08 912.158 113.169C917.548 115.259 921.948 117.789 925.688 120.758C929.318 123.728 932.068 127.247 933.828 131.426C935.589 135.606 936.029 140.445 935.369 146.164V146.714C934.488 152.873 932.398 158.592 928.988 163.761C925.578 168.93 921.288 173.329 916.118 177.069C910.948 180.808 904.897 183.558 898.297 185.647C891.587 187.627 884.546 188.617 876.956 188.617C869.916 188.617 863.316 187.847 857.155 186.197C850.995 184.547 845.385 182.458 840.545 179.818C835.704 177.179 831.414 174.209 828.004 170.91C824.484 167.61 821.954 164.091 820.414 160.461L846.485 146.054C848.795 148.803 851.105 151.223 853.415 153.313C855.725 155.402 858.255 157.272 861.005 158.702C863.756 160.132 866.726 161.341 870.026 162.111C873.326 162.881 877.066 163.321 881.246 163.321C883.886 163.321 886.526 163.101 889.277 162.551C892.027 162.001 894.557 161.231 896.977 160.022C899.287 158.812 901.267 157.382 902.917 155.622C904.567 153.863 905.447 151.663 905.777 149.133C905.997 147.374 905.777 145.614 905.007 143.854C904.237 142.205 902.807 140.555 900.717 138.905C898.627 137.255 895.657 135.716 891.807 134.286C887.957 132.746 883.116 131.316 877.286 129.887C870.026 128.237 863.646 126.257 857.925 124.168C852.315 122.078 847.585 119.438 843.845 116.359C840.105 113.279 837.465 109.65 835.814 105.361C834.164 101.071 833.724 96.0123 834.494 90.1833C835.264 83.8043 837.355 78.0853 840.545 73.0261C843.735 67.857 847.915 63.5677 852.865 60.0483C857.925 56.5289 863.536 53.8894 869.916 52.0197C876.296 50.15 883.006 49.1602 890.047 49.1602C897.087 49.1602 903.907 49.93 909.628 51.4698C915.348 53.0095 920.408 54.9892 924.808 57.4088C929.208 59.8284 932.948 62.5779 936.029 65.5474C939.109 68.6269 941.639 71.4864 943.619 74.3459L917.988 88.7535C912.708 83.4744 907.647 79.735 902.587 77.6454C897.527 75.5557 892.137 74.4559 886.307 74.4559C882.676 74.4559 879.596 74.8958 876.956 75.6657C874.316 76.5456 872.116 77.5354 870.246 78.7452C868.376 79.955 866.946 81.3847 865.846 82.9245C864.746 84.4642 864.086 86.004 863.866 87.4337C863.536 90.0733 863.866 92.2729 865.186 94.1426C866.396 96.0123 868.266 97.772 870.906 99.3117C873.546 100.851 876.846 102.281 880.916 103.601C884.986 104.921 889.607 106.241 894.777 107.45" fill="#FFFFFF"/><path d="M1072.87 51.0312H957.919L954.839 74.7873H997.411L982.78 186.968H1012.59L1027.22 74.7873H1069.79L1072.87 51.0312Z" fill="#FFFFFF"/><path d="M776.302 51.0312H743.741L666.627 186.968H696.989L754.961 87.6551L770.472 138.577H743.851L729.66 162.882H777.842L785.542 186.968H816.564L776.302 51.0312Z" fill="#FFFFFF"/><path d="M407.787 92.6043C405.037 84.3557 400.856 77.0969 395.136 70.9379C389.416 64.7789 382.376 59.9398 374.015 56.4203C365.655 52.9009 356.525 51.0312 346.624 51.0312H254.99L280.622 74.6773H343.654C349.594 74.6773 355.095 75.7771 360.045 78.0867C364.995 80.3963 369.285 83.4758 372.695 87.4351C376.105 91.3945 378.636 96.1237 380.176 101.513C381.716 106.902 382.156 112.731 381.276 119C380.396 125.379 378.526 131.208 375.555 136.707C372.585 142.096 368.845 146.825 364.445 150.784C360.045 154.744 354.985 157.823 349.374 160.023C343.764 162.223 338.044 163.322 332.104 163.322H298.992L308.453 91.0645H279.521L266.981 186.968H329.024C338.924 186.968 348.604 185.209 357.845 181.689C367.085 178.17 375.445 173.331 382.816 167.172C390.186 161.013 396.236 153.864 401.187 145.505C406.027 137.257 409.107 128.458 410.317 119.11C411.527 109.761 410.757 100.963 408.117 92.7142" fill="#FFFFFF"/><path d="M119.025 0C53.2422 0 0 53.2311 0 119C0 184.769 53.2422 238 119.025 238C184.808 238 238.05 184.769 238.05 119C238.05 53.2311 184.698 0 119.025 0ZM119.025 51.2514L144.876 80.6165L119.025 109.982L93.1738 80.6165L119.025 51.2514ZM51.3721 51.2514L110.995 119L51.3721 186.749V51.2514ZM186.568 186.749H128.595L186.568 120.87V186.749ZM186.568 102.833L112.755 186.749H67.2128L186.568 51.2514V102.833Z" fill="#FFFFFF"/></svg>
+
+            <div class="t"><b>WORK ORDER</b><span>Production ticket · Std. WO-1</span></div>
+          </div>
+          <div class="dept" id="dept"><b id="dCode">DTF</b><span id="dName">Direct to Film</span></div>
+        </div>
+        <div class="edge"></div>
+
+        <div class="top">
+          <div class="prod">
+            <div class="lbl">Garment</div>
+            <div class="g cond">Port &amp; Company Core Cotton Tee</div>
+            <div class="s"><b>PC54</b> · True Navy · Supplier: Sanmar · Blanks: <b>Order apparel</b></div>
+            <div class="ids">
+              <div><span class="lbl">Job ID</span><b>248782</b></div>
+              <div><span class="lbl">WO #</span><b>279966</b></div>
+              <div><span class="lbl">QB PO</span><b>55877</b></div>
+              <div><span class="lbl">Rep</span><b>Hunter</b></div>
+            </div>
+            <div class="chips"><span class="chip warn">Art: needs setup</span><span class="chip">Ship: Ground</span><span class="chip" id="other">Only dept. on this order</span></div>
+          </div>
+          <div class="due">
+            <div class="lbl">Due · in-hand</div>
+            <div class="d">DEC 4</div>
+            <div class="w">Friday<em>2026</em></div>
+          </div>
+          <div class="qr"><div class="box" id="qr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" class="segno"><path class="qrline" stroke="#000" d="M0 0.5h7m3 0h1m1 0h2m2 0h1m1 0h2m2 0h7m-29 1h1m5 0h1m3 0h1m1 0h4m1 0h2m3 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h1m2 0h2m2 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m3 0h3m6 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h2m1 0h2m1 0h3m3 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h1m2 0h1m1 0h2m2 0h4m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-20 1h2m1 0h1m1 0h1m2 0h2m-19 1h1m2 0h1m1 0h2m1 0h1m2 0h2m2 0h2m3 0h2m1 0h1m-22 1h4m1 0h2m1 0h1m3 0h2m1 0h2m1 0h1m1 0h1m2 0h1m2 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m7 0h1m1 0h1m3 0h5m-28 1h2m2 0h1m3 0h3m1 0h1m1 0h2m2 0h2m2 0h1m3 0h2m-27 1h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m3 0h2m1 0h4m2 0h1m1 0h2m-29 1h2m1 0h1m4 0h3m1 0h1m2 0h2m2 0h2m-20 1h1m1 0h1m2 0h1m1 0h2m1 0h1m4 0h1m3 0h4m1 0h4m-29 1h2m1 0h3m1 0h1m1 0h2m2 0h2m1 0h4m1 0h1m2 0h2m1 0h1m-24 1h4m1 0h1m2 0h3m1 0h6m5 0h1m-25 1h1m1 0h1m3 0h1m7 0h1m4 0h2m1 0h1m2 0h1m-29 1h1m1 0h1m2 0h3m1 0h1m3 0h1m2 0h2m2 0h1m2 0h2m2 0h2m-26 1h2m2 0h2m2 0h3m3 0h2m3 0h3m2 0h2m-29 1h1m1 0h2m2 0h1m1 0h1m3 0h1m1 0h1m3 0h7m1 0h1m-19 1h1m2 0h1m1 0h1m3 0h2m1 0h1m3 0h1m1 0h3m-29 1h7m6 0h2m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m-28 1h1m5 0h1m1 0h1m2 0h3m1 0h1m4 0h1m3 0h3m-27 1h1m1 0h3m1 0h1m7 0h2m1 0h2m1 0h5m3 0h1m-29 1h1m1 0h3m1 0h1m1 0h5m1 0h1m1 0h4m1 0h2m1 0h4m-28 1h1m1 0h3m1 0h1m2 0h2m2 0h2m4 0h1m4 0h3m1 0h1m-29 1h1m5 0h1m3 0h2m3 0h1m1 0h4m1 0h2m3 0h1m-28 1h7m1 0h2m2 0h1m2 0h4m1 0h1m1 0h4m1 0h1"/></svg></div><span class="lbl">Scan WO</span></div>
+        </div>
+
+        <div class="info">
+          <div>
+            <div class="lbl">Customer</div>
+            <p><strong>Sample Customer Inc.</strong><br>Jane Doe<br>000-000-0000<br>jane@example.com<br>Customer PO: 0</p>
+          </div>
+          <div>
+            <div class="lbl">Ship to · Ground</div>
+            <p><strong>Sample Customer Inc.</strong><br>Attn: Jane Doe<br>123 Main St<br>Anytown, FL 00000</p>
+          </div>
+          <div>
+            <div class="lbl">Dates</div>
+            <div class="tl">
+              <div class="on">Created<b>11-19</b></div>
+              <div class="on">Approved<b>11-19</b></div>
+              <div class="key">In-hand<b>12-04</b></div>
+              <div>Event<b>12-08</b></div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="sec"><span class="n">1</span><h4>Quantities</h4><span class="r lbl">Count blanks on arrival · count again after print</span></div>
+          <table class="sz">
+            <thead><tr><th>Color</th><th>AS</th><th>AM</th><th>AL</th><th>AXL</th><th>A2X</th><th>A3X</th><th class="tot">Total</th></tr></thead>
+            <tbody>
+              <tr><td class="cond" style="font-weight:800;font-size:13px">True Navy</td><td class="q">23</td><td class="q">15</td><td class="q">17</td><td class="q">8</td><td class="q">1</td><td class="q">1</td><td class="q tot">65</td></tr>
+              <tr class="chk"><td>Received</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr class="chk"><td>Printed</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="mid">
+          <div>
+            <div class="sec"><span class="n">2</span><h4>Mockup</h4><span class="r lbl">Navy shirts · Sample</span></div>
+            <div class="mock" id="mock"></div>
+          </div>
+          <div>
+            <div class="sec"><span class="n">3</span><h4 id="psTitle">DTF settings</h4><span class="r lbl">Operator fills in</span></div>
+            <div class="ps" id="ps"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="sec"><span class="n">4</span><h4>Decoration</h4><span class="r lbl">One row per print location</span></div>
+          <table class="em">
+            <thead><tr><th>#</th><th>Method</th><th>Type</th><th>View</th><th>Location</th><th>Colors</th><th>Size W × H</th><th>Setup</th><th>Art</th></tr></thead>
+            <tbody id="em"></tbody>
+          </table>
+        </div>
+
+        <div>
+          <div class="sec"><span class="n">5</span><h4>Sign-off</h4><span class="r lbl">Check · initials · date</span></div>
+          <div class="qc" id="qc"></div>
+        </div>
+
+        <div class="nt"><span class="lbl">Notes</span></div>
+
+        <div class="ft">
+          <div><b>Disclaimer.</b> The colors in your design proof are a close representation of the final product; they may appear different on your monitor or on printed paper. It is the customer's responsibility to know whether they are authorized to use any copyright, trademark or licensed agreements on the item being customized. All artwork produced by Dynasty Athletics is copyrighted and cannot be reproduced without the expressed written consent of Dynasty Custom Inc.</div>
+          <div class="m">WO 279966 · Job 248782<br>Printed 12-01-26 · Page 1 of 1</div>
+        </div>
+      </div>
+    </div>
+    <p class="small noprint" style="margin-top:14px">Sample data based on a real ticket; customer details replaced with placeholders. Mockup art comes from the order system; the shirts here are stand-ins.</p>
+  </div>
+</div>
+
+<div class="band noprint" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <h2>Plugging it into the order software</h2>
+    <p class="lede">The current ticket is printed by the shop's order system, so the redesign should live there too: same data, new layout. Which route fits depends on what the software lets you edit.</p>
+    <div class="notes">
+      <div>
+        <h3>Route A: the system has editable templates</h3>
+        <p>Most print-shop systems let an admin edit the work-order or invoice template in HTML with merge tags. Paste this layout in, replace each sample value with the system's tag (map below) and set the paper to Letter with no margins. Usually a one-afternoon job.</p>
+        <h3>Route B: no template editor, but an export or API</h3>
+        <p>A small script pulls each order (CSV export or API), fills this same HTML and saves a PDF per department. It can run on a shop PC and drop files into a print folder.</p>
+        <h3>Route C: stopgap</h3>
+        <p>A fillable PDF of this sheet for jobs that need a hand-written ticket. Slower, but it keeps the format consistent while A or B is set up.</p>
+      </div>
+      <div>
+        <h3>Rules that make it a standard</h3>
+        <ul>
+          <li>One ticket per department. An order with DTF and screen printing prints two tickets, each listing only its own decoration rows, and the chip says which other departments share the order.</li>
+          <li>Department comes from the decoration method, and sets the code, the colour edge and the settings block.</li>
+          <li>Due is the in-hand date, always in the box at top right, written as month, day and weekday.</li>
+          <li>Empty values print as a blank line to fill, never as nothing.</li>
+          <li>Size columns show only sizes on the order, adult then youth, smallest first.</li>
+          <li>Department colours are for sorting on the floor; the code letters make the sheet work in black and white too.</li>
+        </ul>
+      </div>
+    </div>
+    <h3>Field map</h3>
+    <div class="scroll">
+      <table class="map">
+        <thead><tr><th>On the sheet</th><th>From the order</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td>Department code</td><td>Decoration method of the rows on this ticket</td><td>DTF</td></tr>
+          <tr><td>Garment, style, color, supplier</td><td>Line item product name, SKU, color, vendor</td><td>PC54 · True Navy · Sanmar</td></tr>
+          <tr><td>Job ID, WO #, QB PO, Rep</td><td>Order number, work order, QuickBooks PO, salesperson</td><td>248782 · 279966 · 55877 · Hunter</td></tr>
+          <tr><td>Due · in-hand</td><td>In-hand date</td><td>DEC 4 · Friday</td></tr>
+          <tr><td>Status chips</td><td>Art status, ship method, other departments</td><td>Art: needs setup · Ground</td></tr>
+          <tr><td>Customer / Ship to</td><td>Billing contact / shipping address</td><td>Sample Customer Inc.</td></tr>
+          <tr><td>Dates line</td><td>Created, approved, in-hand, event</td><td>11-19 → 12-08</td></tr>
+          <tr><td>Quantities</td><td>Size breakdown per color, total</td><td>23 · 15 · 17 · 8 · 1 · 1 = 65</td></tr>
+          <tr><td>Mockup</td><td>Proof images, front and back</td><td>Navy shirts · Sample</td></tr>
+          <tr><td>Decoration rows</td><td>Imprint locations: type, view, location, colors, size, setup, art file</td><td>Logo · Front · Center</td></tr>
+          <tr><td>QR code</td><td>Link or ID that opens the work order</td><td>WO-279966</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+const D={
+ DTF:{name:"Direct to Film",c:"#FFCC00",t:"#000",m:"Direct to Film",q:"Film printed",
+  f:[["Gang sheet #",""],["Film size","22 in roll"],["Print profile",""],["Powder cure","typ. 250–300°F"],["Press temp","typ. 300–320°F"],["Dwell","typ. 10–15 s"],["Pressure","med / firm"],["Peel","hot / warm / cold"],["Re-press","typ. 5 s, parchment"],["Test pull OK","initials"]]},
+ DTG:{name:"Direct to Garment",c:"#00A3E0",t:"#000",m:"Direct to Garment",q:"Pretreated",
+  f:[["Pretreat","Y / N · grams"],["Pretreat cure","typ. 330°F, 35 s"],["Platen",""],["White underbase","Y / N · passes"],["Print profile",""],["Ink density",""],["Cure temp","typ. 320–330°F"],["Cure time","typ. 90–180 s"],["Pre-press","typ. 5 s"],["Test print OK","initials"]]},
+ SUB:{name:"Sublimation",c:"#E4002B",t:"#fff",m:"Sublimation",q:"Transfer printed",
+  f:[["Fabric","poly % · min 65%"],["Paper / roll",""],["Print profile",""],["Mirror","Y / N"],["Press temp","typ. 385–400°F"],["Time","typ. 45–60 s"],["Pressure","med"],["Shrink check",""],["Ink set",""],["Test pull OK","initials"]]},
+ SCR:{name:"Screen Printing",c:"#1F9D55",t:"#fff",m:"Screen Print",q:"Screens burned",
+  f:[["Screens #",""],["Mesh counts",""],["Ink type","plastisol / water"],["Ink colors","PMS"],["Print order",""],["Flash","Y / N · s"],["Squeegee","durometer"],["Off-contact",""],["Dryer","typ. 320°F cure"],["Belt speed",""]]}
+};
+const ROWS=[["Logo","Front","Center","LOGO FRONT"],["Logo","Back","Center","LOGO BACK"]];
+const QC=["Blanks counted","","Printed","QC passed","Packed"];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function tee(back,col){
+  const p="M68 22 L92 14 Q110 26 128 14 L152 22 L196 46 L182 82 L160 72 L160 196 Q110 204 60 196 L60 72 L38 82 L24 46 Z";
+  const neck=back?'<path d="M92 14 Q110 22 128 14" fill="none" stroke="#0e1a33" stroke-width="3"/>':'<path d="M92 14 Q110 34 128 14" fill="#0e1a33"/><path d="M95 15 Q110 30 125 15" fill="none" stroke="#3a4f7a" stroke-width="2"/>';
+  const area=back?'<rect x="78" y="52" width="64" height="88" fill="none" stroke="#FFCC00" stroke-width="1.6" stroke-dasharray="4 3"/><text x="110" y="100" text-anchor="middle" font-family="Roboto Mono" font-size="9" fill="#fff">BACK ART</text>'
+    :'<rect x="84" y="48" width="52" height="62" fill="none" stroke="#FFCC00" stroke-width="1.6" stroke-dasharray="4 3"/><text x="110" y="83" text-anchor="middle" font-family="Roboto Mono" font-size="9" fill="#fff">FRONT</text>';
+  return `<svg viewBox="0 0 220 210" preserveAspectRatio="xMidYMid meet"><ellipse cx="110" cy="202" rx="62" ry="5" fill="#e8e8e8"/><path d="${p}" fill="${col}" stroke="#0e1a33" stroke-width="1.5"/><path d="M160 72 L160 196 Q140 199 122 200 L136 72 Z" fill="#000" opacity=".12"/><path d="M38 82 L24 46 L32 42 L44 76 Z" fill="#fff" opacity=".08"/>${neck}${area}</svg>`;
+}
+$("mock").innerHTML='<span class="tag">Proof image from order system</span>'+[0,1].map(b=>`<figure>${tee(b,"#22325a")}<figcaption>${b?"Back":"Front"}</figcaption></figure>`).join("");
+const qcHTML=d=>QC.map(q=>q||d.q).map(q=>`<div><span class="h">${esc(q)}</span><span class="f"><span>Initials</span><span>Date</span></span></div>`).join("");
+
+
+function setDept(k){
+  const d=D[k],s=$("sheet");
+  s.style.setProperty("--dc",d.c);s.style.setProperty("--dct",d.t);
+  $("dept").style.background=d.c;$("dept").style.color=d.t;
+  $("dCode").textContent=k;$("dName").textContent=d.name;
+  $("psTitle").textContent=d.name+" settings";$("qc").innerHTML=qcHTML(d);
+  $("ps").innerHTML=d.f.map(([l,h])=>`<div><span class="lbl">${esc(l)}</span>${h?`<i>${esc(h)}</i>`:"<i>&nbsp;</i>"}</div>`).join("");
+  $("em").innerHTML=ROWS.map((r,i)=>`<tr><td class="k">${i+1}</td><td class="m">${esc(d.m)}</td><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td><span class="fill"></span></td><td><span class="fill"></span></td><td><span class="st">Needs setup</span></td><td><div class="art">${esc(r[3]).replace(" ","<br>")}</div></td></tr>`).join("");
+  document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k));
+  try{localStorage.setItem("wo-dept",k)}catch(e){}
+}
+$("tabs").innerHTML=Object.keys(D).map(k=>`<button data-k="${k}" aria-pressed="false"><i style="background:${D[k].c}"></i>${k} · ${esc(D[k].name)}</button>`).join("");
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setDept(b.dataset.k)});
+let start="DTF";try{const v=localStorage.getItem("wo-dept");if(v&&D[v])start=v}catch(e){}
+const hashK=(location.hash||"").slice(1).toUpperCase();if(D[hashK])start=hashK;
+setDept(start);
+addEventListener("hashchange",()=>{const k=location.hash.slice(1).toUpperCase();if(D[k])setDept(k)});
+
+const stage=$("stage"),sheet=$("sheet");
+const fit=()=>{const sc=Math.min(1,stage.clientWidth/816);sheet.style.transform=`scale(${sc})`;stage.style.height=(1056*sc)+"px";if(sc>=1)sheet.style.left=((stage.clientWidth-816)/2)+"px";else sheet.style.left="0"};
+const ro=new ResizeObserver(fit);ro.observe(stage);fit();
+}
+</script>
+
+</body></html>
