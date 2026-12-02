@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dynasty Content Plan</title>
+<link rel="icon" href="../logos/DC_Mark_Gold.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@700;800;900&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@500;600&display=swap">
+<style>
+:root{
+  --bg:#0B0B0B; --surface:#121212; --card:#1A1A1A; --line:#2A2A2A;
+  --fg:#FFFFFF; --g1:#D4D4D4; --g2:#8C8C8C; --g3:#5A5A5A;
+  --gold:#FFCC00; --orange:#FF6600; --ink:#0B0B0B; --pend:#FF8A3D;
+  --display:"Roboto Condensed","Arial Narrow",Impact,sans-serif;
+  --text:"Roboto","Helvetica Neue",Arial,sans-serif;
+  --mono:"Roboto Mono",Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 var(--text);-webkit-font-smoothing:antialiased}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.mono{font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.kicker{font:600 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--g2)}
+h1,h2,h3{font-family:var(--display);font-weight:900;text-transform:uppercase;line-height:.92;margin:0;letter-spacing:-.005em}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:20;background:rgba(11,11,11,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:20px;height:56px}
+.bar img{height:22px;width:auto}
+.bar nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.bar nav::-webkit-scrollbar{display:none}
+.bar nav a{font:600 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:var(--g2);padding:9px 10px;border-radius:6px;white-space:nowrap}
+.bar nav a:hover,.bar nav a.on{color:var(--fg);background:var(--card)}
+.progress{position:absolute;left:0;bottom:-1px;height:2px;background:var(--gold);width:0}
+
+section{border-bottom:1px solid var(--line)}
+.slide{min-height:calc(100vh - 56px);display:flex;flex-direction:column;justify-content:center;padding:72px 0}
+.slide > .wrap{width:100%}
+
+/* cover */
+.cover{position:relative;overflow:hidden}
+.cover .wrap{position:relative;z-index:1}
+.cover h1{font-size:clamp(64px,11vw,168px);margin:28px 0 8px}
+.cover h1 span{color:var(--gold)}
+.cover .range{font:700 clamp(20px,2.6vw,34px)/1 var(--display);text-transform:uppercase;color:var(--g1);letter-spacing:.02em}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:56px;max-width:880px}
+.stats div{background:var(--surface);padding:22px 22px 18px}
+.stats b{display:block;font:900 56px/1 var(--display);color:var(--gold)}
+.stats span{font:600 11px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--g2)}
+.cover .foot{display:flex;justify-content:space-between;gap:16px;margin-top:56px;color:var(--g2)}
+.strip{position:absolute;right:-60px;top:50%;transform:translateY(-50%) rotate(-8deg);display:flex;gap:14px;opacity:.5;pointer-events:none}
+.strip img{width:220px;height:220px;object-fit:cover;border-radius:12px}
+.strip .col{display:flex;flex-direction:column;gap:14px}
+.strip .col:nth-child(2){margin-top:-120px}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 38%,rgba(11,11,11,.55) 70%,rgba(11,11,11,.2));pointer-events:none}
+
+/* purpose */
+.lead{font:700 clamp(30px,4.2vw,54px)/1.02 var(--display);text-transform:uppercase;max-width:20ch;margin:18px 0 40px}
+.lead em{font-style:normal;color:var(--gold)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card h3{font-size:24px;margin:10px 0 10px}
+.card p{margin:0;color:var(--g1)}
+.card ul{margin:0;padding:0;list-style:none}
+.card li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line);color:var(--g1)}
+.card li:first-child{border-top:0}
+.card li b{font:700 15px/1.5 var(--mono);color:var(--fg)}
+.bars{display:flex;height:10px;border-radius:5px;overflow:hidden;margin:14px 0 6px;background:var(--line)}
+.hook{display:inline-block;font:600 12px/1 var(--mono);letter-spacing:.06em;background:var(--gold);color:var(--ink);padding:7px 9px;border-radius:5px;margin:0 6px 6px 0}
+
+/* calendar */
+.calhead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.calhead h2{font-size:clamp(44px,6vw,80px)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;color:var(--g2);font:600 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.dow{font:600 11px/1 var(--mono);letter-spacing:.12em;color:var(--g3);padding:0 8px 6px}
+.day{min-height:112px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px}
+.day.out{background:transparent;border-color:transparent}
+.day.we{background:#0E0E0E}
+.day .n{font:600 12px/1 var(--mono);color:var(--g3)}
+.chip{display:block;text-decoration:none;border-radius:7px;padding:7px 8px;color:var(--ink);transition:transform .15s ease}
+.chip:hover{transform:translateY(-2px)}
+.chip b{display:block;font:700 11px/1.1 var(--mono);letter-spacing:.04em}
+.chip span{display:block;font:700 13px/1.15 var(--display);text-transform:uppercase;margin-top:3px}
+.chip .paid{display:inline-block;margin-left:5px;padding:2px 4px;border-radius:3px;background:var(--ink);color:var(--gold);font-size:9px}
+.seg-P{background:var(--gold)}
+.seg-T{background:var(--fg)}
+.seg-L{background:var(--orange)}
+.chip.soccer{background:var(--fg);box-shadow:inset 4px 0 0 #1F9D55}
+.weekly{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap;color:var(--g2);font:500 13px/1.4 var(--text)}
+
+/* segment divider */
+.divider{position:relative;overflow:hidden}
+.divider .big{font-size:clamp(72px,14vw,200px);margin:18px 0 14px}
+.divider .sub{font:700 clamp(20px,2.4vw,30px)/1.1 var(--display);text-transform:uppercase;color:var(--g1)}
+.divider .count{margin-top:28px}
+.divider .bg{position:absolute;right:-4vw;bottom:-6vw;font:900 40vw/0.8 var(--display);opacity:.045;pointer-events:none;text-transform:uppercase}
+.divider.P .big{color:var(--gold)} .divider.T .big{color:var(--fg)} .divider.L .big{color:var(--orange)}
+.divider.L img{height:72px;width:auto;margin-bottom:8px}
+
+/* post */
+.post .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:start}
+.post .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tag{font:600 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:7px 9px;border-radius:5px;background:var(--card);border:1px solid var(--line);color:var(--g1)}
+.tag.status{background:#12301D;border-color:#1F5A34;color:#8FD4A4}
+.tag.pending{background:#3A2210;border-color:#6A3A14;color:var(--pend)}
+.tag.paid{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.post h2{font-size:clamp(40px,5vw,72px);margin:18px 0 22px}
+.post h2 small{display:block;font:600 12px/1 var(--mono);letter-spacing:.14em;color:var(--g2);margin-bottom:12px}
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.row > .k{font:600 11px/1.6 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--g2)}
+.row p{margin:0}
+.cin p{font:700 17px/1.25 var(--display);text-transform:uppercase;letter-spacing:.01em}
+.cin p + p{margin-top:6px}
+.cin .fr{color:var(--g2);font:600 12px/1.6 var(--mono);margin-right:8px}
+.cout p{color:var(--g1)}
+.cout p + p{margin-top:10px}
+.hash{color:var(--gold);font:500 13px/1.5 var(--mono);margin-top:10px;word-break:break-word}
+.copy{margin-top:12px;font:600 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;background:transparent;color:var(--fg);border:1px solid var(--g3);border-radius:6px;padding:9px 12px;cursor:pointer}
+.copy:hover{border-color:var(--gold);color:var(--gold)}
+.copy:focus-visible,.nav-btn:focus-visible,.dots button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.foot-meta{display:flex;justify-content:space-between;gap:12px;margin-top:18px;color:var(--g3)}
+
+.media{position:sticky;top:84px}
+.frame{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;position:relative}
+.frame img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.frame video{width:100%;max-height:calc(100vh - 160px);aspect-ratio:9/16;object-fit:contain;background:#000;margin:0 auto}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.track img{flex:0 0 100%;scroll-snap-align:center}
+.nav-btn{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:rgba(11,11,11,.7);color:#fff;font:700 18px/1 var(--text);cursor:pointer}
+.nav-btn.prev{left:10px} .nav-btn.next{right:10px}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:12px}
+.dots button{width:28px;height:4px;border-radius:2px;border:0;background:var(--g3);padding:0;cursor:pointer}
+.dots button.on{background:var(--gold)}
+.counter{position:absolute;top:12px;right:12px;font:600 11px/1 var(--mono);background:rgba(11,11,11,.7);padding:6px 8px;border-radius:5px}
+.badge{position:absolute;top:12px;left:12px;font:600 11px/1 var(--mono);letter-spacing:.08em;background:var(--pend);color:var(--ink);padding:6px 8px;border-radius:5px}
+
+.end{text-align:left}
+.end h1{font-size:clamp(72px,12vw,180px);color:var(--gold)}
+.end .wrap > p{color:var(--g1);font:700 22px/1.2 var(--display);text-transform:uppercase;margin-top:12px}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.chip{transition:none}}
+
+@media (max-width:900px){
+  .wrap{padding:0 16px}
+  .slide{min-height:auto;padding:48px 0}
+  .cover{min-height:calc(100svh - 56px)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid3{grid-template-columns:1fr}
+  .post .wrap{grid-template-columns:1fr;gap:24px}
+  .media{position:static;order:-1}
+  .frame video{max-height:none}
+  .row{grid-template-columns:1fr;gap:6px}
+  .strip{display:none}
+  .cal{gap:3px}
+  .dow{padding:0 2px 4px;font-size:9px;letter-spacing:.04em}
+  .day{min-height:64px;padding:4px;border-radius:6px;gap:3px}
+  .day .n{font-size:10px}
+  .chip{padding:4px;border-radius:4px}
+  .chip span,.chip .paid{display:none}
+  .chip b{font-size:9px}
+  .bar img{height:18px}
+  .cover .foot{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a href="#cover" aria-label="Top"><img src="../logos/DC_Logo_Reverse_White.png" alt="Dynasty Custom"></a>
+  <nav id="nav">
+    <a href="#purpose">Purpose</a><a href="#december">December</a><a href="#january">January</a>
+    <a href="#seg-P">Print Shop</a><a href="#seg-T">Team Sports</a><a href="#seg-L">Lacrossewear</a>
+  </nav>
+  <div class="progress" id="progress"></div>
+</div></header>
+
+<main id="main"></main>
+
+<script id="data" type="application/json">[{"code":"C1","kind":"carousel","seg":"P","title":"Five ways to print","short":"Services","date":"2026-12-07","objective":"Organic · Instagram + Facebook · Awareness (Reach) · US · Coral Springs, FL","paid":false,"cin":["DYED IN. / NOT PRINTED ON.","ONE COLOR / AT A TIME.","PRESS. PEEL. DONE.","STRAIGHT TO / THE SHIRT.","GO BIG."],"out":"Five ways to bring your idea to life, all under one roof in Coral Springs.\n\nSublimation for full-color sportswear. Screen printing for bold, big runs. DTF for almost any fabric. DTG for one-offs with photo detail. Large format for banners, backdrops and tents.\n\nNot sure which one fits your project? DM us and we'll tell you straight. @joindynasty","tags":"#customapparel #screenprinting #sublimation #dtfprinting #dtgprinting #largeformatprinting #coralsprings #southflorida","media":["C1_01.jpg","C1_02.jpg","C1_03.jpg","C1_04.jpg","C1_05.jpg"],"dur":null,"status":"DESIGNED"},{"code":"E1","kind":"post","seg":"P","title":"Got a logo?","short":"Got a logo","date":"2026-12-09","objective":"Paid Media · Meta Ads (IG + FB) · Messages (Click-to-DM) · US · Coral Springs, FL","paid":true,"cin":["GOT A LOGO?","We’ll put it on shirts, hoodies, hats, bags, banners… pretty much anything.","CTA: SEND IT TO US"],"out":"Got a logo? Send it our way. We'll put it on shirts, hoodies, hats, bags, banners and pretty much anything else you can think of.\n\nDM us your logo and what you need, and we'll come back with ideas and a quote. @joindynasty","tags":"#customlogo #custommerch #brandedapparel #smallbusinessmerch #coralsprings #southfloridabusiness","media":["E1.jpg"],"dur":null,"status":"DESIGNED"},{"code":"E2","kind":"post","seg":"P","title":"Need it by Friday?","short":"By Friday","date":"2026-12-14","objective":"Paid Media · Meta Ads (IG + FB) · Messages (Click-to-DM) · US · Coral Springs, FL","paid":true,"cin":["NEED IT / BY FRIDAY?","Tell us your date. We’ll tell you straight if we can make it.","CTA: ASK US TODAY"],"out":"Holiday party, end-of-year event, last-minute team gift? Tell us your date and we'll tell you straight if we can make it. No guessing, no runaround.\n\nDM us today. @joindynasty","tags":"#rushorder #customshirts #holidaygifts #eventmerch #coralsprings #southflorida","media":["E2.jpg"],"dur":null,"status":"DESIGNED"},{"code":"E3","kind":"post","seg":"P","title":"You bring the idea","short":"The idea","date":"2026-12-18","objective":"Organic · Instagram + Facebook · Engagement (DMs) · US · Coral Springs, FL","paid":false,"cin":["YOU BRING THE IDEA. / WE BRING THE INK.","Even if it’s just a sketch on a napkin. Send it over.","CTA: LET’S TALK"],"out":"Every great shirt starts somewhere. Sometimes it's a finished design file, sometimes it's a sketch on a napkin.\n\nEither way, send it over and we'll help you turn it into something you can wear. DM us. @joindynasty","tags":"#customdesign #customtshirts #screenprinting #dtfprinting #southflorida","media":["E3.jpg"],"dur":null,"status":"PHOTO PENDING"},{"code":"E4","kind":"post","seg":"P","title":"No bots. Just us.","short":"No bots","date":"2026-12-23","objective":"Organic · Instagram + Facebook · Engagement (DMs) · US · Coral Springs, FL","paid":false,"cin":["NO BOTS. / JUST US.","REAL PEOPLE · REAL ANSWERS","CTA: MESSAGE US"],"out":"When you message us, a real person from our shop answers. Ask about prices, fabrics, deadlines or which print method fits your project.\n\nWe're here to help. DM us. @joindynasty","tags":"#customprinting #smallbusiness #customerservice #coralsprings #southflorida","media":["E4.jpg"],"dur":null,"status":"DESIGNED"},{"code":"E5","kind":"post","seg":"P","title":"Asking costs nothing","short":"Free quote","date":"2026-12-30","objective":"Paid Media · Meta Ads (IG + FB) · Messages (Click-to-DM) · US · Coral Springs, FL","paid":true,"cin":["ASKING / COSTS / NOTHING.","Send us what you have in mind. We’ll send back a price. No pressure.","CTA: ASK FOR A QUOTE"],"out":"Planning something for the new year? Asking costs nothing.\n\nSend us what you have in mind and we'll send back a price. No pressure, no commitment. DM us. @joindynasty","tags":"#freequote #customapparel #custommerch #coralsprings #southfloridabusiness","media":["E5.jpg"],"dur":null,"status":"DESIGNED"},{"code":"E6","kind":"post","seg":"P","title":"Your brand, everywhere","short":"Everywhere","date":"2027-01-04","objective":"Organic · Instagram + Facebook · Awareness (Reach) · US · Coral Springs, FL","paid":false,"cin":["TEES · HOODIES · JERSEYS · HATS · BAGS · UNIFORMS · BANNERS · TENTS","WHAT’S NEXT? YOU TELL US.","If it can be printed, we can print it.","CTA: WHAT’S YOURS?"],"out":"New year, new merch. Tees, hoodies, jerseys, hats, bags, uniforms, banners, tents… if it can be printed, we can print it.\n\nWhat's next for your brand? Tell us and we'll make it happen. DM us. @joindynasty","tags":"#brandedmerch #custommerch #promoproducts #smallbusiness #coralsprings","media":["E6.jpg"],"dur":null,"status":"DESIGNED"},{"code":"E7","kind":"post","seg":"P","title":"Which print is right for me?","short":"Which print","date":"2027-01-08","objective":"Organic · Instagram + Facebook · Engagement (Saves) · US · Coral Springs, FL","paid":false,"cin":["WHICH PRINT IS / RIGHT FOR ME?","Sublimation · Screen printing · DTF · DTG · Large format (guía rápida)","NOT SURE? JUST ASK. WE’LL TELL YOU.","CTA: ASK US"],"out":"Sublimation, screen printing, DTF, DTG or large format? Here's the quick guide. Save it for your next project.\n\nStill not sure which one fits? Just ask and we'll tell you. DM us. @joindynasty","tags":"#printingmethods #screenprinting #dtfprinting #dtgprinting #sublimation #customapparel","media":["E7.jpg"],"dur":null,"status":"DESIGNED"},{"code":"E8","kind":"post","seg":"P","title":"Better than iron-on","short":"Iron-on","date":"2027-01-13","objective":"Paid Media · Meta Ads (IG + FB) · Messages (Click-to-DM) · US · Coral Springs, FL","paid":true,"cin":["YOUR TEAM DESERVES / BETTER THAN IRON-ON.","Sublimated jerseys with your colors, names and numbers. Built to survive the whole season.","CTA: GET YOUR QUOTE"],"out":"Peeling numbers by midseason? Your team deserves better than iron-on.\n\nOur sublimated jerseys carry your colors, names and numbers dyed into the fabric, built to survive the whole season. DM us for your team quote. @joindynasty","tags":"#teamjerseys #customjerseys #sublimation #youthsports #teamuniforms #coralsprings","media":["E8.jpg"],"dur":null,"status":"DESIGNED"},{"code":"E9","kind":"post","seg":"P","title":"From idea to in your hands","short":"How it works","date":"2027-01-15","objective":"Organic · Instagram + Facebook · Engagement (Saves) · US · Coral Springs, FL","paid":false,"cin":["FROM IDEA TO / IN YOUR HANDS.","01 SEND IT · 02 APPROVE IT · 03 WE PRINT IT · 04 WEAR IT","CTA: START YOURS"],"out":"Ordering custom apparel is easier than you think:\n1. Send us your logo, sketch or idea.\n2. Approve the proof we send you.\n3. We print it in our own shop.\n4. You wear it and show it off.\n\nReady to start yours? DM us. @joindynasty","tags":"#customapparel #howitworks #screenprinting #custommerch #southflorida","media":["E9.jpg"],"dur":null,"status":"DESIGNED"},{"code":"E10","kind":"post","seg":"P","title":"Big event coming up?","short":"Big event","date":"2027-01-18","objective":"Paid Media · Meta Ads (IG + FB) · Messages (Click-to-DM) · US · Coral Springs, FL","paid":true,"cin":["BIG EVENT / COMING UP?","Banners, backdrops and tents that make people stop and look.","CTA: LET’S PLAN IT"],"out":"Tournament, grand opening, festival or expo coming up? Make people stop and look with large-format banners, step-and-repeat backdrops and branded tents.\n\nLet's plan it together. DM us. @joindynasty","tags":"#largeformatprinting #eventbanners #backdrop #customtents #eventbranding #southflorida","media":["E10.jpg"],"dur":null,"status":"DESIGNED"},{"code":"E11","kind":"post","seg":"P","title":"1 shirt or 1,000","short":"1 or 1,000","date":"2027-01-20","objective":"Organic · Instagram + Facebook · Engagement (DMs) · US · Coral Springs, FL","paid":false,"cin":["1 SHIRT OR 1,000 / SAME CARE EITHER WAY.","One-offs with DTG. Big runs with screen printing. You tell us how many, we’ll tell you the best way.","CTA: GET A QUOTE"],"out":"One shirt or a thousand, it gets the same care. One-offs go DTG, big runs go screen printing, and everything in between gets the method that makes the most sense.\n\nTell us how many and we'll tell you the best way. DM us. @joindynasty","tags":"#customtshirts #screenprinting #dtgprinting #nominimums #bulkorders #coralsprings","media":["E11.jpg"],"dur":null,"status":"DESIGNED"},{"code":"E12","kind":"post","seg":"P","title":"Made here","short":"Made here","date":"2027-01-22","objective":"Organic · Instagram + Facebook · Awareness (Reach) · US · Coral Springs, FL","paid":false,"cin":["MADE / HERE.","Every order is printed in our own shop, by people who care how it turns out.","CTA: GET A QUOTE"],"out":"Made here, in Coral Springs. Every order is printed in our own shop, by people who care how it turns out.\n\nNo middlemen, no outsourcing. Just us and our presses. DM us for a quote. @joindynasty","tags":"#madeinflorida #localbusiness #screenprinting #customapparel #coralsprings #southflorida","media":["E12.jpg"],"dur":null,"status":"DESIGNED"},{"code":"V1","kind":"video","seg":"T","title":"Dyed in, not printed on","short":"Basketball","date":"2026-12-11","objective":"Organic · IG Reels + FB Reels + TikTok · Awareness (Video views) · US · Coral Springs, FL","paid":false,"cin":["DYED IN. / NOT PRINTED ON.","PICK YOUR FABRIC.","WON’T CRACK. / WON’T PEEL.","DM US FOR INFO. @joindynasty"],"out":"Hotline #40. Dyed in, not printed on.\n\nSublimated basketball jerseys in your colors, on the fabric you pick, with a print that won't crack or peel. DM us for info. @joindynasty","tags":"#basketballjerseys #customjerseys #sublimation #teamuniforms #hoops #southflorida","media":["V1.mp4"],"dur":"9.5 s","status":"DESIGNED"},{"code":"C2","kind":"carousel","seg":"T","title":"Basketball, built your way","short":"Basketball","date":"2026-12-16","objective":"Organic · Instagram + Facebook · Engagement (Saves / DMs) · US · Coral Springs, FL","paid":false,"cin":["INFINITE COLORS.","HOME & AWAY.","DYED IN. / NOT PRINTED ON.","PICK YOUR FABRIC.","FRONT. BACK. / YOUR NUMBER.","BUILD YOUR / PALETTE."],"out":"Swipe through a custom basketball jersey, from palette to numbers.\n\nAny color combo, home and away in one reversible jersey, 10 fabrics to pick from, and color dyed into the fabric so it lasts all season. Send us your team colors and we'll build the rest. DM us. @joindynasty","tags":"#basketballuniforms #customjerseys #reversiblejerseys #sublimation #aaubasketball #teamuniforms","media":["C2_01.jpg","C2_02.jpg","C2_03.jpg","C2_04.jpg","C2_05.jpg","C2_06.jpg"],"dur":null,"status":"DESIGNED"},{"code":"C3","kind":"carousel","seg":"T","title":"New: Dynasty UV printing","short":"Dynasty UV","date":"2026-12-21","objective":"Organic · Instagram + Facebook · Engagement (Saves / DMs) · US · Coral Springs, FL","paid":false,"cin":["NOT JUST FABRIC. / UV PRINTING.","YOUR LOGO. / ON A BALL.","PRINTED IN SECONDS. / CURED BY LIGHT.","CAPS THAT MATCH / THE JERSEY.","THE GIFT / THEY KEEP.","1 BALL OR A / WHOLE BUCKET."],"out":"New at Dynasty: UV printing. Full-color logos, names and numbers on balls, caps and more, cured by light in seconds.\n\nPerfect for end-of-season awards, sponsors and a gift they'll actually keep. One for the MVP or a bucket for the whole league. DM us. @joindynasty","tags":"#uvprinting #custombaseballs #teamgifts #customcaps #sportsawards #coralsprings","media":["C3_01.jpg","C3_02.jpg","C3_03.jpg","C3_04.jpg","C3_05.jpg","C3_06.jpg"],"dur":null,"status":"DESIGNED"},{"code":"V2","kind":"video","seg":"T","title":"The Oasis: built for the ice","short":"Hockey","date":"2026-12-28","objective":"Organic · IG Reels + FB Reels + TikTok · Awareness (Video views) · US · Coral Springs, FL","paid":false,"cin":["BUILT FOR / THE ICE.","FULL COLOR. / NO LIMITS.","WON’T CRACK. / WON’T PEEL.","DM US / FOR INFO. @joindynasty"],"out":"The Oasis. Sublimated hockey jerseys built for the ice: full color, no limits, and a print that won't crack or peel.\n\nYour team, your colors, your design. DM us for info. @joindynasty","tags":"#hockeyjerseys #customhockeyjerseys #sublimation #beerleague #hockeylife #floridahockey","media":["V2.mp4"],"dur":"9.5 s","status":"DESIGNED"},{"code":"C4","kind":"carousel","seg":"T","title":"Baseball season is coming","short":"Baseball","date":"2027-01-06","objective":"Organic · Instagram + Facebook · Engagement (Saves / DMs) · US · Coral Springs, FL","paid":false,"cin":["LOOK / CLOSER.","UNLIMITED / COLORS.","EVERY PINSTRIPE. / RIGHT WHERE IT BELONGS.","PICK YOUR / FABRIC.","THE DETAILS / MAKE THE UNIFORM.","QUALITY / YOU CAN SEE."],"out":"Spring season is closer than you think. Look closer at a Dynasty baseball uniform: clean script lettering, sharp numbers, pinstripes right where they belong and any color combo you can pick.\n\n10 fabrics, built to last the season. Get your team's quote in before the rush. DM us. @joindynasty","tags":"#baseballuniforms #custombaseballjerseys #travelball #sublimation #teamuniforms #southflorida","media":["C4_01.jpg","C4_02.jpg","C4_03.jpg","C4_04.jpg","C4_05.jpg","C4_06.jpg"],"dur":null,"status":"DESIGNED"},{"code":"S1","kind":"post","seg":"T","sport":"soccer","title":"YOUR CLUB. YOUR KIT.","short":"Your kit","date":"2026-12-08","objective":"Paid Media · Meta Ads (IG + FB) · Messages (Click-to-DM) · US · Coral Springs, FL","paid":true,"cin":["YOUR CLUB. / YOUR KIT.","Fully sublimated jerseys, shorts and socks, built around your crest.","CTA: DM “KIT” · FREE MOCKUP"],"out":"Your club. Your crest. Your kit.\n\nFully sublimated soccer jerseys, shorts and socks, designed around your club’s colors. DM us “KIT” and we’ll send you a free mockup. @joindynasty","tags":"#soccerjerseys #customsoccer #soccerkits #sublimation #teamuniforms #southflorida","media":["S1.jpg"],"dur":null,"status":"DESIGNED"},{"code":"S2","kind":"post","seg":"T","sport":"soccer","title":"WHICH KIT IS YOURS?","short":"Which kit?","date":"2026-12-10","objective":"Organic · Instagram + Facebook · Engagement (Comments) · US · Coral Springs, FL","paid":false,"cin":["WHICH KIT / IS YOURS?","Three sample kits labeled A, B and C.","CTA: COMMENT A, B OR C"],"out":"A, B or C? Tell us in the comments.\n\nPick your favorite and we’ll mock it up in your club’s colors, free. Or DM us “KIT” to start from scratch. @joindynasty","tags":"#soccerjerseys #customsoccer #soccerkits #sublimation #teamuniforms #southflorida","media":["S2.jpg"],"dur":null,"status":"DESIGNED"},{"code":"S3","kind":"post","seg":"T","sport":"soccer","title":"IT WON’T PEEL. OR CRACK.","short":"Won’t peel","date":"2026-12-15","objective":"Organic · Instagram + Facebook · Awareness (Reach) · US · Coral Springs, FL","paid":false,"cin":["IT WON’T / PEEL. / OR CRACK.","Sublimation dyes the design into the fabric. Wash it, slide on it, play 90 minutes. It stays.","CTA: DM “KIT” · FREE MOCKUP"],"out":"Numbers that peel by midseason? Not here.\n\nOur soccer jerseys are sublimated: the ink is dyed into the fabric, so the design won’t crack or peel. DM us “KIT” for a free mockup. @joindynasty","tags":"#soccerjerseys #customsoccer #soccerkits #sublimation #teamuniforms #southflorida","media":["S3.jpg"],"dur":null,"status":"DESIGNED"},{"code":"S4","kind":"post","seg":"T","sport":"soccer","title":"LOOK LIKE A TEAM","short":"Team look","date":"2026-12-17","objective":"Organic · Instagram + Facebook · Awareness (Reach) · US · Coral Springs, FL","paid":false,"cin":["LOOK LIKE A TEAM / BEFORE KICKOFF.","No body text on the image.","CTA: DM “KIT” · FREE MOCKUP"],"out":"Same colors. Same crest. Same team.\n\nMatching jerseys, shorts and socks for every player on the roster, in every size. DM us “KIT” for a free mockup of your team’s kit. @joindynasty","tags":"#soccerjerseys #customsoccer #soccerkits #sublimation #teamuniforms #southflorida","media":["S4.jpg"],"dur":null,"status":"DESIGNED"},{"code":"S5","kind":"post","seg":"T","sport":"soccer","title":"DON’T FORGET THE SOCKS","short":"Socks","date":"2026-12-22","objective":"Organic · Instagram + Facebook · Awareness (Reach) · US · Coral Springs, FL","paid":false,"cin":["DON’T / FORGET / THE SOCKS.","Custom team socks in your colors finish the kit.","CTA: DM “KIT” · FREE MOCKUP"],"out":"The detail everyone forgets.\n\nCustom team socks in your club colors, made to match the jerseys and shorts. DM us “KIT” for a free mockup of the full kit. @joindynasty","tags":"#soccerjerseys #customsoccer #soccerkits #sublimation #teamuniforms #southflorida","media":["S5.jpg"],"dur":null,"status":"DESIGNED"},{"code":"S6","kind":"post","seg":"T","sport":"soccer","title":"ONE TEAM OR THE WHOLE CLUB","short":"Whole club","date":"2027-01-05","objective":"Organic · Instagram + Facebook · Awareness (Reach) · US · Coral Springs, FL","paid":false,"cin":["ONE TEAM / OR THE WHOLE CLUB.","Youth clubs, schools, adult leagues. Ask about club packages.","CTA: ASK TEAM SALES"],"out":"New year, new season.\n\nOne team or every age group in the club, we dress the whole roster. Ask our team sales crew about club packages: DM us or call 954-429-1091. @joindynasty","tags":"#youthsoccer #soccerclub #customsoccer #soccerkits #teamuniforms #southflorida","media":["S6.jpg"],"dur":null,"status":"DESIGNED"},{"code":"S7","kind":"post","seg":"T","sport":"soccer","title":"THE COACH NEEDS GEAR TOO","short":"Coaches","date":"2027-01-07","objective":"Organic · Instagram + Facebook · Awareness (Reach) · US · Coral Springs, FL","paid":false,"cin":["THE COACH / NEEDS GEAR TOO.","Staff polos, quarter-zips and jackets, matched to the team.","CTA: DM “KIT” · FREE MOCKUP"],"out":"Coaches are part of the kit too.\n\nStaff polos, quarter-zips and jackets in the team’s colors. Add them to your uniform order. DM us “KIT” for a free mockup. @joindynasty","tags":"#soccercoach #coachlife #customsoccer #teamuniforms #southflorida","media":["S7.jpg"],"dur":null,"status":"DESIGNED"},{"code":"S8","kind":"post","seg":"T","sport":"soccer","title":"WARM-UPS THAT TRAVEL","short":"Warm-ups","date":"2027-01-12","objective":"Organic · Instagram + Facebook · Awareness (Reach) · US · Coral Springs, FL","paid":false,"cin":["WARM-UPS / THAT TRAVEL.","Sublimated hoodies and warm-ups for road trips, tournaments and team photos.","CTA: DM “KIT” · FREE MOCKUP"],"out":"Show up looking like a team.\n\nSublimated hoodies and warm-ups for road trips, tournaments and team photos. DM us “KIT” for a free mockup. @joindynasty","tags":"#soccerwarmups #customhoodies #sublimation #soccerkits #southflorida","media":["S8.jpg"],"dur":null,"status":"DESIGNED"},{"code":"S9","kind":"post","seg":"T","sport":"soccer","title":"ONE ORDER. THE WHOLE KIT.","short":"One order","date":"2027-01-14","objective":"Paid Media · Meta Ads (IG + FB) · Messages (Click-to-DM) · US · Coral Springs, FL","paid":true,"cin":["ONE ORDER. / THE WHOLE KIT.","Game jerseys, shorts, socks, practice jerseys, warm-ups, gear bags, coaches gear, tents and banners. Team Sales · 954-429-1091","CTA: DM US YOUR ROSTER"],"out":"Everything your team needs, in one order.\n\nJerseys, shorts, socks, warm-ups, bags and coaches gear, all in one quote. Send us your team name and roster size and we’ll take it from there. DM us or call 954-429-1091. @joindynasty","tags":"#soccerjerseys #customsoccer #soccerkits #sublimation #teamuniforms #southflorida","media":["S9.jpg"],"dur":null,"status":"DESIGNED"},{"code":"S10","kind":"post","seg":"T","sport":"soccer","title":"PACK LIKE A PRO TEAM","short":"Gear bags","date":"2027-01-19","objective":"Organic · Instagram + Facebook · Awareness (Reach) · US · Coral Springs, FL","paid":false,"cin":["PACK LIKE / A PRO TEAM.","Custom gear bags with your crest. One per player.","CTA: DM “KIT” · FREE MOCKUP"],"out":"One bag per player, crest on every one.\n\nCustom soccer gear bags in your team colors. Add them to your kit order. DM us “KIT” for a free mockup. @joindynasty","tags":"#soccerbags #customsoccer #teamgear #soccerkits #southflorida","media":["S10.jpg"],"dur":null,"status":"DESIGNED"},{"code":"S11","kind":"post","seg":"T","sport":"soccer","title":"FROM SKETCH TO KICKOFF","short":"How it works","date":"2027-01-21","objective":"Organic · Instagram + Facebook · Awareness (Reach) · US · Coral Springs, FL","paid":false,"cin":["FROM SKETCH / TO KICKOFF.","01 Send your crest · 02 Get a free mockup · 03 Approve it · 04 Kick off","CTA: START YOURS"],"out":"From sketch to kickoff in four steps.\n\n1. Send us your crest, colors or even a napkin sketch. 2. Get a free mockup. 3. Approve it. 4. Kick off in your new kit. DM us “KIT” to start. @joindynasty","tags":"#soccerjerseys #customsoccer #soccerkits #sublimation #teamuniforms #southflorida","media":["S11.jpg"],"dur":null,"status":"DESIGNED"},{"code":"C5","kind":"carousel","seg":"L","title":"Lacrossewear: gear up","short":"Lacrosse","date":"2027-01-11","objective":"Organic · Instagram + Facebook · Engagement (Saves / DMs) · US · Coral Springs, FL","paid":false,"cin":["GEAR UP / FOR THE SEASON.","YOUR NUMBER. / YOUR LOOK.","WARM-UPS THAT / MEAN BUSINESS.","CAPS FOR / THE SIDELINE.","FACEOFF / READY.","TRYOUTS ARE COMING. / ARE YOUR UNIFORMS?","YOUR LOGO / ON EVERY BALL."],"out":"Lacrosse season is coming. Lacrossewear, a Dynasty brand, has your team covered: custom uniforms, pinnies, shooter shirts, shorts, caps and printed balls, in your colors and designed with you from scratch.\n\nTryouts soon? Tell us your date and we'll help get the team ready. DM us. @joindynasty","tags":"#lacrossewear #lacrosse #laxuniforms #customlacrosse #laxlife #floridalacrosse","media":["C5_01.jpg","C5_02.jpg","C5_03.jpg","C5_04.jpg","C5_05.jpg","C5_06.jpg","C5_07.jpg"],"dur":null,"status":"DESIGNED"}]</script>
+<script>
+(function(){
+const POSTS = JSON.parse(document.getElementById('data').textContent);
+const M = 'media/';
+const SEG = {
+  P:{name:'Print Shop', sub:'Services and calls to action'},
+  T:{name:'Team Sports', sub:'Uniforms, soccer kits, videos and Dynasty UV'},
+  L:{name:'Lacrossewear', sub:'A Dynasty brand'}
+};
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const d = iso => new Date(iso + 'T12:00:00');
+const longDate = iso => d(iso).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+const kindLabel = p => p.kind === 'carousel' ? `Carousel × ${p.media.length} · 1:1` : p.kind === 'video' ? `Video 9:16 · ${p.dur}` : 'Static · 1:1';
+const count = f => POSTS.filter(f).length;
+const flow = p => (p.objective.split(' · ')[2] || '').replace(/ \(.*/, '');
+
+const n = {
+  all: POSTS.length,
+  stat: count(p => p.kind === 'post'), car: count(p => p.kind === 'carousel'), vid: count(p => p.kind === 'video'),
+  paid: count(p => p.paid), soccer: count(p => p.sport === 'soccer'),
+  P: count(p => p.seg === 'P'), T: count(p => p.seg === 'T'), L: count(p => p.seg === 'L'),
+  aw: count(p => flow(p) === 'Awareness'), en: count(p => flow(p) === 'Engagement'), ms: count(p => flow(p) === 'Messages'),
+  pend: count(p => p.status !== 'DESIGNED')
+};
+const thumb = p => M + (p.kind === 'video' ? p.code + '_poster.jpg' : p.media[0]);
+
+let h = '';
+
+/* COVER */
+const pick = ['S1','C2','E1','V2','S9','C4'].map(c => POSTS.find(p => p.code === c));
+h += `<section id="cover" class="slide cover">
+  <div class="strip" aria-hidden="true">
+    <div class="col"><img src="${thumb(pick[0])}" alt=""><img src="${thumb(pick[1])}" alt=""></div>
+    <div class="col"><img src="${thumb(pick[2])}" alt=""><img src="${thumb(pick[3])}" alt=""><img src="${thumb(pick[4])}" alt=""></div>
+  </div>
+  <div class="wrap">
+    <div class="kicker">Dynasty Custom · Social media</div>
+    <h1>Content<br><span>Plan</span></h1>
+    <div class="range">Dec 2026 — Jan 2027</div>
+    <div class="stats">
+      <div><b>${n.all}</b><span>Posts</span></div>
+      <div><b>${n.stat}</b><span>Static posts</span></div>
+      <div><b>${n.car}</b><span>Carousels</span></div>
+      <div><b>${n.vid}</b><span>Videos 9:16</span></div>
+    </div>
+    <div class="foot mono"><span>@joindynasty</span><span>Coral Springs, FL</span></div>
+  </div>
+</section>`;
+
+/* PURPOSE */
+const pct = (a) => (a / n.all * 100).toFixed(1) + '%';
+h += `<section id="purpose" class="slide"><div class="wrap">
+  <div class="kicker reveal">Purpose</div>
+  <p class="lead reveal">Turn followers into <em>DMs and quote requests</em> for Dynasty Custom.</p>
+  <div class="grid3">
+    <div class="card reveal">
+      <div class="kicker">01 · The goal</div>
+      <h3>Every post asks for something</h3>
+      <p>Each piece ends with one clear next step: send a DM, comment, ask for a quote or call team sales. The aim is conversations that turn into orders, not just likes.</p>
+      <div style="margin-top:16px"><span class="hook">DM “KIT” · FREE MOCKUP</span><span class="hook">GET A QUOTE</span><span class="hook">954-429-1091</span></div>
+    </div>
+    <div class="card reveal">
+      <div class="kicker">02 · The mix</div>
+      <h3>${n.all} pieces in 7 weeks</h3>
+      <ul>
+        <li><span>Paid · Meta Ads, Click-to-DM</span><b>${n.paid}</b></li>
+        <li><span>Organic · IG + FB + Reels</span><b>${n.all - n.paid}</b></li>
+        <li><span>Awareness (reach, views)</span><b>${n.aw}</b></li>
+        <li><span>Engagement (saves, comments, DMs)</span><b>${n.en}</b></li>
+        <li><span>Messages (paid DMs)</span><b>${n.ms}</b></li>
+      </ul>
+    </div>
+    <div class="card reveal">
+      <div class="kicker">03 · The rhythm</div>
+      <h3>Several sports every week</h3>
+      <p>Mon, Wed and Fri carry the print shop and the other sports. Tue and Thu carry soccer. That keeps five posts a week and a different sport in the feed almost every day.</p>
+      <div class="bars" role="img" aria-label="Segments: Print Shop ${n.P}, Team Sports ${n.T}, Lacrossewear ${n.L}">
+        <i style="width:${pct(n.P)};background:var(--gold)"></i><i style="width:${pct(n.T)};background:var(--fg)"></i><i style="width:${pct(n.L)};background:var(--orange)"></i>
+      </div>
+      <div class="legend"><span><i class="seg-P"></i>Print Shop ${n.P}</span><span><i class="seg-T"></i>Team Sports ${n.T}</span><span><i class="seg-L"></i>Lacrossewear ${n.L}</span></div>
+    </div>
+  </div>
+</div></section>`;
+
+/* CALENDARS */
+function month(id, y, m, label){
+  const items = POSTS.filter(p => { const x = d(p.date); return x.getFullYear() === y && x.getMonth() === m; });
+  const first = new Date(y, m, 1), days = new Date(y, m + 1, 0).getDate();
+  const lead = (first.getDay() + 6) % 7;
+  let c = ['MON','TUE','WED','THU','FRI','SAT','SUN'].map(x => `<div class="dow">${x}</div>`).join('');
+  for (let i = 0; i < lead; i++) c += '<div class="day out"></div>';
+  for (let dd = 1; dd <= days; dd++){
+    const dow = (lead + dd - 1) % 7;
+    const here = items.filter(p => d(p.date).getDate() === dd);
+    c += `<div class="day${dow > 4 ? ' we' : ''}"><span class="n">${dd}</span>` + here.map(p =>
+      `<a class="chip seg-${p.seg}${p.sport === 'soccer' ? ' soccer' : ''}" href="#${p.code}" title="${esc(p.code + ' · ' + p.title)}"><b>${p.code}${p.paid ? '<span class="paid">PAID</span>' : ''}</b><span>${esc(p.short)}</span></a>`
+    ).join('') + '</div>';
+  }
+  const tail = (7 - (lead + days) % 7) % 7;
+  for (let i = 0; i < tail; i++) c += '<div class="day out"></div>';
+  return `<section id="${id}" class="slide"><div class="wrap">
+    <div class="calhead reveal"><div><div class="kicker">Calendar · ${items.length} pieces</div><h2>${label}</h2></div>
+      <div class="legend"><span><i class="seg-P"></i>Print Shop</span><span><i class="seg-T"></i>Team Sports</span><span><i style="background:#fff;box-shadow:inset 3px 0 0 #1F9D55"></i>Soccer</span><span><i class="seg-L"></i>Lacrossewear</span></div>
+    </div>
+    <div class="cal reveal">${c}</div>
+    <div class="weekly mono">E = static · S = soccer · C = carousel · V = video · PAID = Meta Ads · tap a post to open it</div>
+  </div></section>`;
+}
+h += month('december', 2026, 11, 'December 2026');
+h += month('january', 2027, 0, 'January 2027');
+
+/* SEGMENTS + POSTS */
+let idx = 0;
+for (const s of ['P','T','L']){
+  const list = POSTS.filter(p => p.seg === s);
+  const parts = [];
+  const st = list.filter(p => p.kind === 'post' && p.sport !== 'soccer').length, so = list.filter(p => p.sport === 'soccer').length;
+  const ca = list.filter(p => p.kind === 'carousel').length, vi = list.filter(p => p.kind === 'video').length;
+  if (st) parts.push(`${st} static posts`); if (so) parts.push(`${so} soccer posts`);
+  if (ca) parts.push(`${ca} carousel${ca > 1 ? 's' : ''}`); if (vi) parts.push(`${vi} videos`);
+  h += `<section id="seg-${s}" class="slide divider ${s}"><div class="bg" aria-hidden="true">${SEG[s].name.split(' ')[0]}</div><div class="wrap">
+    <div class="kicker reveal">Segment</div>
+    ${s === 'L' ? '<img class="reveal" src="../logos/LW_Mark_White.png" alt="">' : ''}
+    <h2 class="big reveal">${SEG[s].name}</h2>
+    <div class="sub reveal">${SEG[s].sub}</div>
+    <div class="count kicker reveal">${parts.join(' · ')}</div>
+  </div></section>`;
+
+  for (const p of list){
+    idx++;
+    let media;
+    if (p.kind === 'video'){
+      media = `<div class="frame"><video controls playsinline preload="none" poster="${M}${p.code}_poster.jpg"><source src="${M}${p.media[0]}" type="video/mp4"></video></div>`;
+    } else if (p.kind === 'carousel'){
+      media = `<div class="frame"><div class="track" tabindex="0" aria-label="${esc(p.title)} carousel">${p.media.map((f, i) => `<img loading="lazy" src="${M}${f}" alt="${esc(p.title)}, frame ${i + 1}">`).join('')}</div>
+        <button class="nav-btn prev" aria-label="Previous frame">‹</button><button class="nav-btn next" aria-label="Next frame">›</button></div>
+        <div class="dots">${p.media.map((_, i) => `<button aria-label="Frame ${i + 1}"${i ? '' : ' class="on"'}></button>`).join('')}</div>`;
+    } else {
+      media = `<div class="frame"><img loading="lazy" src="${M}${p.media[0]}" alt="${esc(p.title)}">${p.status !== 'DESIGNED' ? `<span class="badge">${p.status}</span>` : ''}</div>`;
+    }
+    const cin = p.kind === 'carousel'
+      ? p.cin.map((c, i) => `<p><span class="fr">${String(i + 1).padStart(2, '0')}</span>${esc(c)}</p>`).join('')
+      : p.cin.map(c => `<p>${esc(c)}</p>`).join('');
+    const cout = p.out.split(/\n\n+/).map(x => `<p>${esc(x).replace(/\n/g, '<br>')}</p>`).join('');
+    const caption = p.out + '\n\n' + p.tags;
+    h += `<section id="${p.code}" class="slide post"><div class="wrap">
+      <div class="reveal">
+        <div class="meta">
+          <span class="tag ${p.status === 'DESIGNED' ? 'status' : 'pending'}">${p.status}</span>
+          <span class="tag">${SEG[p.seg].name} · ${p.code}</span>
+          <span class="tag">${kindLabel(p)}</span>
+          ${p.paid ? '<span class="tag paid">Paid · Meta Ads</span>' : ''}
+        </div>
+        <h2><small>${longDate(p.date)}</small>${esc(p.title)}</h2>
+        <div class="rows">
+          <div class="row"><div class="k">Objective</div><p>${esc(p.objective)}</p></div>
+          <div class="row cin"><div class="k">Copy in<br>${p.kind === 'carousel' ? 'each frame' : 'on image'}</div><div>${cin}</div></div>
+          <div class="row cout"><div class="k">Copy out<br>caption</div><div>${cout}<div class="hash">${esc(p.tags)}</div>
+            <button class="copy" data-copy="${esc(caption)}">Copy caption</button></div></div>
+        </div>
+        <div class="foot-meta mono"><span>Dynasty Custom</span><span>${String(idx).padStart(2, '0')} / ${n.all}</span></div>
+      </div>
+      <div class="media reveal">${media}</div>
+    </div></section>`;
+  }
+}
+
+h += `<section id="end" class="slide end"><div class="wrap">
+  <h1>Thank you.</h1>
+  <p>Content plan · Dec 2026 — Jan 2027 · @joindynasty</p>
+  <div class="foot mono" style="margin-top:40px;color:var(--g2)"><a href="https://dynastycustom.com">dynastycustom.com</a></div>
+</div></section>`;
+
+document.getElementById('main').innerHTML = h;
+
+/* carousels */
+document.querySelectorAll('.post .media').forEach(m => {
+  const track = m.querySelector('.track'); if (!track) return;
+  const dots = [...m.querySelectorAll('.dots button')], counter = null;
+  const go = i => track.scrollTo({left: i * track.clientWidth, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'});
+  const cur = () => Math.round(track.scrollLeft / track.clientWidth);
+  m.querySelector('.prev').onclick = () => go(Math.max(0, cur() - 1));
+  m.querySelector('.next').onclick = () => go(Math.min(dots.length - 1, cur() + 1));
+  dots.forEach((b, i) => b.onclick = () => go(i));
+  track.addEventListener('scroll', () => { const i = cur(); dots.forEach((b, j) => b.classList.toggle('on', i === j)); }, {passive: true});
+  track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.stopPropagation(); go(Math.min(dots.length - 1, cur() + 1)); } if (e.key === 'ArrowLeft') { e.stopPropagation(); go(Math.max(0, cur() - 1)); } });
+});
+
+/* copy caption */
+document.addEventListener('click', async e => {
+  const b = e.target.closest('.copy'); if (!b) return;
+  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; }
+  catch { b.textContent = 'Select and copy manually'; }
+  setTimeout(() => b.textContent = 'Copy caption', 1800);
+});
+
+/* reveal on scroll */
+const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), {threshold: .12});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* progress + active nav */
+const prog = document.getElementById('progress'), links = [...document.querySelectorAll('#nav a')];
+const marks = links.map(a => document.querySelector(a.getAttribute('href')));
+addEventListener('scroll', () => {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  prog.style.width = (max > 0 ? scrollY / max * 100 : 0) + '%';
+  let on = -1; marks.forEach((s, i) => { if (s && s.getBoundingClientRect().top < 120) on = i; });
+  links.forEach((a, i) => a.classList.toggle('on', i === on));
+}, {passive: true});
+
+/* keyboard: arrows / page keys move slide by slide */
+const slides = [...document.querySelectorAll('.slide')];
+addEventListener('keydown', e => {
+  if (e.target.closest('input,textarea,video,.track')) return;
+  const k = e.key; if (!['ArrowDown','ArrowUp','PageDown','PageUp',' '].includes(k)) return;
+  const fwd = k === 'ArrowDown' || k === 'PageDown' || (k === ' ' && !e.shiftKey);
+  const y = scrollY + 60;
+  const tops = slides.map(s => s.offsetTop);
+  let i = tops.findIndex(t => t > y + 4); if (i === -1) i = slides.length;
+  const target = fwd ? slides[i] : slides[Math.max(0, i - 2)];
+  if (target) { e.preventDefault(); target.scrollIntoView(); }
+});
+})();
+</script>
+</body>
+</html>
