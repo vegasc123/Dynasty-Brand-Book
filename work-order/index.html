@@ -10,7 +10,7 @@
    COLOUR brand black + Dynasty yellow; department code colours for sorting
    TYPE Roboto Condensed display + Roboto + Roboto Mono (brand system)
    LAYOUT modest title + department switch, the sheet, then implementation notes */
-:root{color-scheme:light dark;--bg:light-dark(#F6F5F1,#121212);--ink:light-dark(#141414,#EDEBE6);--muted:light-dark(#5C5E62,#A3A19B);--line:light-dark(#DAD8D2,#2E2E2E);--surface:light-dark(#fff,#1B1B1B);--gold:#FFCC00}
+:root{color-scheme:light dark;--bg:light-dark(#F6F5F1,#121212);--ink:light-dark(#141414,#EDEBE6);--muted:light-dark(#5C5E62,#A3A19B);--line:light-dark(#DAD8D2,#2E2E2E);--surface:light-dark(#fff,#1B1B1B);--gold:#FCEF58}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Roboto,"Helvetica Neue",Arial,sans-serif;margin:0;overflow-x:clip}
@@ -66,7 +66,7 @@ table.map code{font:500 13px "Roboto Mono",monospace;overflow-wrap:anywhere}
 .qr .box svg{width:100%;height:100%;display:block}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .chip{font:700 9px "Roboto Mono",monospace;letter-spacing:.06em;text-transform:uppercase;padding:3px 7px;border:1.5px solid #000}
-.chip.warn{background:#000;color:#FFCC00}
+.chip.warn{background:#000;color:#FCEF58}
 .info{display:grid;grid-template-columns:1fr 1fr 1.25fr;border-top:2px solid #000;border-bottom:1px solid #ccc}
 .info>div{padding:8px 12px 9px 0}
 .info>div+div{padding-left:12px;border-left:1px solid #ddd}
@@ -110,7 +110,7 @@ table.em td.k{font:700 13px "Roboto Mono",monospace}
 table.em td.m{font-weight:700}
 table.em .fill{display:inline-block;min-width:62px;border-bottom:1px solid #999;height:14px}
 table.em .art{width:34px;height:38px;background:#1d2d50;display:grid;place-items:center;color:#fff;font:700 7px "Roboto Mono",monospace}
-.st{font:700 9px "Roboto Mono",monospace;text-transform:uppercase;padding:2px 6px;background:#000;color:#FFCC00;white-space:nowrap}
+.st{font:700 9px "Roboto Mono",monospace;text-transform:uppercase;padding:2px 6px;background:#000;color:#FCEF58;white-space:nowrap}
 .qc{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid #bbb}
 .qc div{padding:5px 7px 4px;border-right:1px solid #ddd;display:flex;flex-direction:column;gap:10px}
 .qc div:last-child{border-right:0}
@@ -286,7 +286,7 @@ table.em .art{width:34px;height:38px;background:#1d2d50;display:grid;place-items
 <script>
 {
 const D={
- DTF:{name:"Direct to Film",c:"#FFCC00",t:"#000",m:"Direct to Film",q:"Film printed",
+ DTF:{name:"Direct to Film",c:"#FCEF58",t:"#000",m:"Direct to Film",q:"Film printed",
   f:[["Gang sheet #",""],["Film size","22 in roll"],["Print profile",""],["Powder cure","typ. 250–300°F"],["Press temp","typ. 300–320°F"],["Dwell","typ. 10–15 s"],["Pressure","med / firm"],["Peel","hot / warm / cold"],["Re-press","typ. 5 s, parchment"],["Test pull OK","initials"]]},
  DTG:{name:"Direct to Garment",c:"#00A3E0",t:"#000",m:"Direct to Garment",q:"Pretreated",
   f:[["Pretreat","Y / N · grams"],["Pretreat cure","typ. 330°F, 35 s"],["Platen",""],["White underbase","Y / N · passes"],["Print profile",""],["Ink density",""],["Cure temp","typ. 320–330°F"],["Cure time","typ. 90–180 s"],["Pre-press","typ. 5 s"],["Test print OK","initials"]]},
@@ -303,8 +303,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 function tee(back,col){
   const p="M68 22 L92 14 Q110 26 128 14 L152 22 L196 46 L182 82 L160 72 L160 196 Q110 204 60 196 L60 72 L38 82 L24 46 Z";
   const neck=back?'<path d="M92 14 Q110 22 128 14" fill="none" stroke="#0e1a33" stroke-width="3"/>':'<path d="M92 14 Q110 34 128 14" fill="#0e1a33"/><path d="M95 15 Q110 30 125 15" fill="none" stroke="#3a4f7a" stroke-width="2"/>';
-  const area=back?'<rect x="78" y="52" width="64" height="88" fill="none" stroke="#FFCC00" stroke-width="1.6" stroke-dasharray="4 3"/><text x="110" y="100" text-anchor="middle" font-family="Roboto Mono" font-size="9" fill="#fff">BACK ART</text>'
-    :'<rect x="84" y="48" width="52" height="62" fill="none" stroke="#FFCC00" stroke-width="1.6" stroke-dasharray="4 3"/><text x="110" y="83" text-anchor="middle" font-family="Roboto Mono" font-size="9" fill="#fff">FRONT</text>';
+  const area=back?'<rect x="78" y="52" width="64" height="88" fill="none" stroke="#FCEF58" stroke-width="1.6" stroke-dasharray="4 3"/><text x="110" y="100" text-anchor="middle" font-family="Roboto Mono" font-size="9" fill="#fff">BACK ART</text>'
+    :'<rect x="84" y="48" width="52" height="62" fill="none" stroke="#FCEF58" stroke-width="1.6" stroke-dasharray="4 3"/><text x="110" y="83" text-anchor="middle" font-family="Roboto Mono" font-size="9" fill="#fff">FRONT</text>';
   return `<svg viewBox="0 0 220 210" preserveAspectRatio="xMidYMid meet"><ellipse cx="110" cy="202" rx="62" ry="5" fill="#e8e8e8"/><path d="${p}" fill="${col}" stroke="#0e1a33" stroke-width="1.5"/><path d="M160 72 L160 196 Q140 199 122 200 L136 72 Z" fill="#000" opacity=".12"/><path d="M38 82 L24 46 L32 42 L44 76 Z" fill="#fff" opacity=".08"/>${neck}${area}</svg>`;
 }
 $("mock").innerHTML='<span class="tag">Proof image from order system</span>'+[0,1].map(b=>`<figure>${tee(b,"#22325a")}<figcaption>${b?"Back":"Front"}</figcaption></figure>`).join("");

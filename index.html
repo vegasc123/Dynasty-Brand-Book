@@ -8,7 +8,7 @@
 /* Layout: print-shop spec sheet. Black/gold cover band with a CMYK control strip, sticky section index on desktop, sections set like production sheets. */
 :root{
   --bg:#F6F5F1; --surface:#FFFFFF; --fg:#141414; --muted:#5C5E62; --line:#DAD8D2;
-  --ink:#111111; --gold:#FFCC00; --gold-ink:#7A5C00;
+  --ink:#111111; --gold:#FCEF58; --gold-ink:#6B6200;
   --chip-confirmed:#1F6B3A; --chip-inferred:#8A5A00; --chip-proposed:#2F4E8F;
   --chip-bg-confirmed:#E3F1E7; --chip-bg-inferred:#FBEFD6; --chip-bg-proposed:#E4EAF6;
   --bad:#B3261E; --good:#1F6B3A;
@@ -18,13 +18,13 @@
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#121212; --surface:#1B1B1B; --fg:#EDEBE6; --muted:#A3A19B; --line:#2E2E2E;
-  --gold-ink:#FFCC00;
+  --gold-ink:#FCEF58;
   --chip-confirmed:#8FD4A4; --chip-inferred:#FFD27A; --chip-proposed:#A9C0F0;
   --chip-bg-confirmed:#18301F; --chip-bg-inferred:#352812; --chip-bg-proposed:#1B2640;
   --bad:#FF8A80; --good:#8FD4A4; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#121212; --surface:#1B1B1B; --fg:#EDEBE6; --muted:#A3A19B; --line:#2E2E2E;
-  --gold-ink:#FFCC00;
+  --gold-ink:#FCEF58;
   --chip-confirmed:#8FD4A4; --chip-inferred:#FFD27A; --chip-proposed:#A9C0F0;
   --chip-bg-confirmed:#18301F; --chip-bg-inferred:#352812; --chip-bg-proposed:#1B2640;
   --bad:#FF8A80; --good:#8FD4A4; color-scheme:dark}
@@ -43,10 +43,10 @@ a{color:inherit}
 .cover-inner{max-width:1240px;margin:0 auto;padding-block:56px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:28px;position:relative}
 .cover .eyebrow{color:#B9B6AD}
 .cover h1{font-size:clamp(56px,11vw,148px);font-weight:900;color:#F2F0EA}
-.cover h1 span{color:#FFCC00;display:block}
+.cover h1 span{color:#FCEF58;display:block}
 .cover p{color:#D3D0C7;font-size:18px}
 .cover-meta{display:flex;flex-wrap:wrap;gap:12px 32px;font-family:var(--mono);font-size:13px;color:#B9B6AD}
-.cover-meta b{color:#FFCC00;font-weight:500}
+.cover-meta b{color:#FCEF58;font-weight:500}
 .reg{position:absolute;width:28px;height:28px;opacity:.5}
 .reg::before,.reg::after{content:"";position:absolute;background:#F2F0EA}
 .reg::before{left:50%;top:0;width:1px;height:100%}
@@ -55,7 +55,7 @@ a{color:inherit}
 .reg.tl{top:16px;right:16px}
 .strip{display:grid;grid-template-columns:repeat(10,1fr);height:18px}
 .strip span:nth-child(1){background:#00AEEF}.strip span:nth-child(2){background:#EC008C}.strip span:nth-child(3){background:#FFF200}.strip span:nth-child(4){background:#111}
-.strip span:nth-child(5){background:#FFCC00}.strip span:nth-child(6){background:#53565A}.strip span:nth-child(7){background:#D9D9D6}.strip span:nth-child(8){background:#fff}
+.strip span:nth-child(5){background:#FCEF58}.strip span:nth-child(6){background:#53565A}.strip span:nth-child(7){background:#D9D9D6}.strip span:nth-child(8){background:#fff}
 .strip span:nth-child(9){background:#7f7f7f}.strip span:nth-child(10){background:#3f3f3f}
 
 /* Shell */
@@ -97,7 +97,7 @@ td.num,td .mono{font-variant-numeric:tabular-nums}
 .logo-stage{border-radius:6px;min-height:200px;display:grid;place-items:center;padding:32px;position:relative}
 .stage-light{background:#FFFFFF;border:1px solid var(--line)}
 .stage-dark{background:#111111}
-.stage-gold{background:#FFCC00}
+.stage-gold{background:#FCEF58}
 .wm{font-family:var(--display);font-weight:900;text-transform:uppercase;line-height:.82;text-align:center;letter-spacing:.01em}
 .wm .top{font-size:64px;display:block}
 .wm .btm{font-size:19px;letter-spacing:.52em;display:block;margin-top:8px;font-weight:700;margin-right:-.52em}
@@ -127,7 +127,7 @@ td.num,td .mono{font-variant-numeric:tabular-nums}
 .st-spec{display:grid;gap:12px;min-width:0}
 .st-note{position:absolute;right:10px;bottom:8px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#5C5E62}
 .lh{width:100%;max-width:340px;aspect-ratio:8.5/11;background:#fff;color:#111;box-shadow:0 6px 18px rgba(0,0,0,.18);display:grid;grid-template-rows:auto auto 1fr auto;padding:0 8.8% 6%;position:relative}
-.lh-bar{height:5px;background:#FFCC00;margin:0 -10.5%}
+.lh-bar{height:5px;background:#FCEF58;margin:0 -10.5%}
 .lh-head{display:flex;justify-content:space-between;align-items:flex-start;padding-top:9%}
 .lh-ref{font-family:var(--mono);font-size:7px;line-height:1.5;text-align:right;color:#5C5E62}
 .lh-body{padding-top:12%;display:flex;flex-direction:column;gap:6px}
@@ -137,7 +137,7 @@ td.num,td .mono{font-variant-numeric:tabular-nums}
 .cards{gap:16px;grid-template-columns:minmax(0,1fr)}
 .bc{width:100%;max-width:300px;aspect-ratio:3.5/2;border-radius:4px;box-shadow:0 6px 18px rgba(0,0,0,.2);position:relative;overflow:hidden;display:grid;place-items:center}
 .bc-front{background:#000}
-.bc-edge{position:absolute;left:0;right:0;bottom:0;height:5px;background:#FFCC00}
+.bc-edge{position:absolute;left:0;right:0;bottom:0;height:5px;background:#FCEF58}
 .bc-back{background:#fff;color:#111;place-items:stretch;padding:9% 8%;grid-template-rows:1fr auto;text-align:left}
 .bc-name{display:block;font-family:var(--display);font-weight:900;font-size:19px;text-transform:uppercase;line-height:1}
 .bc-title{display:block;font-family:var(--mono);font-weight:600;font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:#5C5E62;margin-top:4px}
@@ -154,7 +154,7 @@ td.num,td .mono{font-variant-numeric:tabular-nums}
 .qt-tbl th{background:#000;color:#fff;font-family:var(--mono);font-size:7px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:5px 6px;border:0}
 .qt-tbl td{padding:5px 6px;border-bottom:1px solid #E3E3E3;font-variant-numeric:tabular-nums}
 .qt-tbl td:nth-child(n+3),.qt-tbl th:nth-child(n+3){text-align:right}
-.qt-total{display:flex;justify-content:flex-end;gap:18px;align-items:baseline;background:#FFCC00;padding:6px 8px;font-family:var(--display);text-transform:uppercase}
+.qt-total{display:flex;justify-content:flex-end;gap:18px;align-items:baseline;background:#FCEF58;padding:6px 8px;font-family:var(--display);text-transform:uppercase}
 .qt-total b{font-family:var(--mono);font-size:12px}
 .qt-foot{font-family:var(--mono);font-size:6.5px;color:#5C5E62;border-top:1px solid #E3E3E3;padding-top:6px}
 .sig-stage{background:#fff;border:1px solid var(--line);place-items:start;gap:16px}
@@ -178,13 +178,13 @@ ol.steps{margin:0;padding-left:20px;display:grid;gap:6px;font-size:15px}
 .oi p{font-size:14px}
 .oi-method{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .nb{width:46%;aspect-ratio:5.8/8.3;background:#1a1a1a;border-radius:3px 8px 8px 3px;position:relative;display:grid;place-items:center;box-shadow:6px 8px 18px rgba(0,0,0,.35),inset 6px 0 0 #111}
-.nb-band{position:absolute;top:0;bottom:0;right:14%;width:7px;background:#FFCC00}
-.nb-rib{position:absolute;bottom:-14px;left:40%;width:8px;height:22px;background:#FFCC00;clip-path:polygon(0 0,100% 0,100% 100%,50% 75%,0 100%)}
+.nb-band{position:absolute;top:0;bottom:0;right:14%;width:7px;background:#FCEF58}
+.nb-rib{position:absolute;bottom:-14px;left:40%;width:8px;height:22px;background:#FCEF58;clip-path:polygon(0 0,100% 0,100% 100%,50% 75%,0 100%)}
 .pens{display:grid;gap:22px;width:82%;transform:rotate(-14deg)}
 .pen{height:20px;display:flex;align-items:center;position:relative;filter:drop-shadow(3px 5px 5px rgba(0,0,0,.3))}
 .pen-tip{width:9%;height:100%;background:linear-gradient(#ddd,#999);clip-path:polygon(0 50%,100% 0,100% 100%)}
 .pen-body{flex:1;height:100%;background:#151515;border-radius:0 10px 10px 0;display:flex;align-items:center;padding-left:14%}
-.pen-y .pen-body{background:#FFCC00}
+.pen-y .pen-body{background:#FCEF58}
 .pen-clip{position:absolute;right:6%;top:-5px;width:30%;height:5px;background:linear-gradient(#eee,#aaa);border-radius:3px}
 .bc-stack{position:relative;width:74%;aspect-ratio:3.5/2.6}
 .bc-stack .bc{position:absolute;width:86%;max-width:none}
@@ -192,29 +192,29 @@ ol.steps{margin:0;padding-left:20px;display:grid;gap:6px;font-size:15px}
 .bc-s2{right:0;bottom:0;transform:rotate(5deg)}
 .mug{position:relative;width:36%;aspect-ratio:1/1.05;filter:drop-shadow(6px 8px 10px rgba(0,0,0,.28))}
 .mug-body{position:absolute;inset:8% 0 0 0;background:linear-gradient(90deg,#e9e9e9,#fff 30%,#fff 60%,#dcdcdc);border-radius:4px 4px 14px 14px;display:grid;place-items:center;overflow:hidden}
-.mug-band{position:absolute;left:0;right:0;bottom:12%;height:8%;background:#FFCC00}
-.mug-rim{position:absolute;left:0;right:0;top:3%;height:10%;border-radius:50%;background:#FFCC00;box-shadow:inset 0 3px 0 #e0b400}
+.mug-band{position:absolute;left:0;right:0;bottom:12%;height:8%;background:#FCEF58}
+.mug-rim{position:absolute;left:0;right:0;top:3%;height:10%;border-radius:50%;background:#FCEF58;box-shadow:inset 0 3px 0 #D9CC3C}
 .mug-handle{position:absolute;right:-26%;top:28%;width:34%;height:46%;border:9px solid #f2f2f2;border-left:0;border-radius:0 40% 40% 0}
 .folder{position:relative;width:46%;aspect-ratio:9/12}
 .folder-in{position:absolute;inset:0;transform:translate(16%,-6%) rotate(5deg);background:#fff;padding:14% 12%;display:flex;flex-direction:column;gap:7px;box-shadow:0 4px 10px rgba(0,0,0,.2)}
 .folder-in i{display:block;height:4px;background:#D4D4D4;border-radius:2px}
 .folder-front{position:absolute;inset:0;background:#000;display:grid;place-items:center;box-shadow:6px 8px 16px rgba(0,0,0,.35)}
-.folder-edge{position:absolute;left:0;right:0;bottom:24%;height:3px;background:#FFCC00}
+.folder-edge{position:absolute;left:0;right:0;bottom:24%;height:3px;background:#FCEF58}
 .notes{width:42%;aspect-ratio:1;position:relative}
 .notes::before,.notes::after{content:"";position:absolute;inset:0;background:#F2C200;transform:translate(5px,5px) rotate(4deg)}
 .notes::after{background:#E8B800;transform:translate(9px,9px) rotate(7deg);z-index:-1}
 .notes{z-index:0}
-.note-pad{position:absolute;inset:0;background:#FFCC00;z-index:1;padding:12%;display:grid;align-content:start;gap:14%;box-shadow:2px 3px 6px rgba(0,0,0,.2)}
+.note-pad{position:absolute;inset:0;background:#FCEF58;z-index:1;padding:12%;display:grid;align-content:start;gap:14%;box-shadow:2px 3px 6px rgba(0,0,0,.2)}
 .note-lines{display:grid;gap:8px}
 .note-lines i{display:block;height:1px;background:rgba(0,0,0,.25)}
 .badge{display:grid;justify-items:center;width:40%}
-.lanyard{width:16px;height:46px;background:repeating-linear-gradient(#111 0 10px,#FFCC00 10px 12px)}
+.lanyard{width:16px;height:46px;background:repeating-linear-gradient(#111 0 10px,#FCEF58 10px 12px)}
 .badge-card{width:100%;aspect-ratio:3/4;background:#000;border-radius:6px;display:grid;place-items:center;align-content:center;gap:4px;padding:10%;box-shadow:5px 7px 14px rgba(0,0,0,.3)}
 .badge-card b{font-family:var(--display);font-weight:900;font-size:22px;color:#fff;text-transform:uppercase;line-height:1;margin-top:10px}
-.badge-card span{font-family:var(--mono);font-size:8px;letter-spacing:.1em;color:#FFCC00;text-transform:uppercase}
+.badge-card span{font-family:var(--mono);font-size:8px;letter-spacing:.1em;color:#FCEF58;text-transform:uppercase}
 .mat{position:relative;width:86%;aspect-ratio:31.5/12;background:#0B0B0B;border-radius:10px;overflow:hidden;box-shadow:5px 8px 16px rgba(0,0,0,.35)}
 .mat-hex{position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='48.5' viewBox='0 0 28 48.5'%3E%3Cpath d='M14 0l14 8.08v16.17L14 32.33 0 24.25V8.08z M14 32.33v16.17' fill='none' stroke='%23333' stroke-width='1.5'/%3E%3C/svg%3E")}
-.mat-edge{position:absolute;inset:0;border:2px solid #FFCC00;border-radius:10px}
+.mat-edge{position:absolute;inset:0;border:2px solid #FCEF58;border-radius:10px}
 .tote{display:grid;justify-items:center;width:46%}
 .tote-h{width:52%;height:34px;border:6px solid #CFC4A8;border-bottom:0;border-radius:40px 40px 0 0}
 .tote-bag{width:100%;aspect-ratio:15/16;background:#E7DDC4;display:grid;place-items:center;align-content:center;gap:8px;box-shadow:5px 7px 14px rgba(0,0,0,.25)}
@@ -222,8 +222,8 @@ ol.steps{margin:0;padding-left:20px;display:grid;gap:6px;font-size:15px}
 .stickers{position:relative;width:80%;aspect-ratio:16/10}
 .stickers span{position:absolute;display:grid;place-items:center;box-shadow:2px 4px 8px rgba(0,0,0,.25);border:3px solid #fff}
 .st1{width:34%;aspect-ratio:1;border-radius:50%;background:#000;left:4%;top:10%;transform:rotate(-8deg)}
-.st2{width:56%;aspect-ratio:3.4/1;border-radius:10px;background:#FFCC00;right:2%;top:16%;transform:rotate(6deg)}
-.st3{left:30%;bottom:6%;padding:6px 12px;border-radius:30px;background:#000;color:#FFCC00;font-family:var(--mono);font-weight:600;font-size:12px;transform:rotate(-3deg)}
+.st2{width:56%;aspect-ratio:3.4/1;border-radius:10px;background:#FCEF58;right:2%;top:16%;transform:rotate(6deg)}
+.st3{left:30%;bottom:6%;padding:6px 12px;border-radius:30px;background:#000;color:#FCEF58;font-family:var(--mono);font-weight:600;font-size:12px;transform:rotate(-3deg)}
 .mono-mark{width:88px;height:88px;border-radius:14px;display:grid;place-items:center;font-family:var(--display);font-weight:900;font-size:66px;line-height:1}
 .stage-label{position:absolute;left:12px;bottom:10px;font-family:var(--mono);font-size:11px;letter-spacing:.06em}
 .standin{position:absolute;right:10px;top:10px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:2px 6px;border:1px dashed currentColor;border-radius:3px;opacity:.75}
@@ -275,13 +275,13 @@ ol.steps{margin:0;padding-left:20px;display:grid;gap:6px;font-size:15px}
 .pat .tile{aspect-ratio:4/3;max-width:100%}
 .pat .cap{padding:14px 16px;display:grid;gap:4px}
 .p-hex{background-color:#0B0B0B;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='48.5' viewBox='0 0 28 48.5'%3E%3Cpath d='M14 0l14 8.08v16.17L14 32.33 0 24.25V8.08z M14 32.33v16.17' fill='none' stroke='%23333' stroke-width='1.5'/%3E%3C/svg%3E")}
-.p-chev{background-color:#000;background-image:linear-gradient(135deg,#FFCC00 25%,transparent 25%),linear-gradient(225deg,#FFCC00 25%,transparent 25%);background-size:40px 40px;background-position:0 0}
-.p-zig{background:linear-gradient(#000 0 38%,transparent 38% 62%,#000 62%),linear-gradient(135deg,#FFCC00 25%,#fff 25% 50%,#FFCC00 50% 75%,#fff 75%);background-size:100% 100%,32px 32px}
-.p-bolt{background-color:#000;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='70' height='70' viewBox='0 0 70 70'%3E%3Cpath d='M38 6L18 38h14l-6 26 26-36H36z' fill='%23FFCC00'/%3E%3C/svg%3E");background-size:70px 70px}
-.p-swoosh{background:radial-gradient(120% 80% at 0% 100%,transparent 55%,#FFCC00 55.5% 62%,transparent 62.5%),radial-gradient(140% 90% at 0% 110%,transparent 66%,#fff 66.5% 69%,transparent 69.5%),#000}
-.p-stripe{background:linear-gradient(#000 0 30%,#FFCC00 30% 70%,#000 70%)}
-.p-dot{background-color:#111;background-image:radial-gradient(#FFCC00 28%,transparent 30%),radial-gradient(#FFCC00 14%,transparent 16%);background-size:22px 22px,22px 22px;background-position:0 0,11px 11px}
-.p-reg{background-color:#FFCC00;background-image:linear-gradient(#111 1px,transparent 1px),linear-gradient(90deg,#111 1px,transparent 1px);background-size:36px 36px;background-position:-1px -1px}
+.p-chev{background-color:#000;background-image:linear-gradient(135deg,#FCEF58 25%,transparent 25%),linear-gradient(225deg,#FCEF58 25%,transparent 25%);background-size:40px 40px;background-position:0 0}
+.p-zig{background:linear-gradient(#000 0 38%,transparent 38% 62%,#000 62%),linear-gradient(135deg,#FCEF58 25%,#fff 25% 50%,#FCEF58 50% 75%,#fff 75%);background-size:100% 100%,32px 32px}
+.p-bolt{background-color:#000;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='70' height='70' viewBox='0 0 70 70'%3E%3Cpath d='M38 6L18 38h14l-6 26 26-36H36z' fill='%23FCEF58'/%3E%3C/svg%3E");background-size:70px 70px}
+.p-swoosh{background:radial-gradient(120% 80% at 0% 100%,transparent 55%,#FCEF58 55.5% 62%,transparent 62.5%),radial-gradient(140% 90% at 0% 110%,transparent 66%,#fff 66.5% 69%,transparent 69.5%),#000}
+.p-stripe{background:linear-gradient(#000 0 30%,#FCEF58 30% 70%,#000 70%)}
+.p-dot{background-color:#111;background-image:radial-gradient(#FCEF58 28%,transparent 30%),radial-gradient(#FCEF58 14%,transparent 16%);background-size:22px 22px,22px 22px;background-position:0 0,11px 11px}
+.p-reg{background-color:#FCEF58;background-image:linear-gradient(#111 1px,transparent 1px),linear-gradient(90deg,#111 1px,transparent 1px);background-size:36px 36px;background-position:-1px -1px}
 
 /* Voice */
 .vt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--surface)}
@@ -298,28 +298,28 @@ ol.steps{margin:0;padding-left:20px;display:grid;gap:6px;font-size:15px}
 .app .specs{display:flex;flex-wrap:wrap;gap:6px}
 .app .specs span{font-family:var(--mono);font-size:11px;padding:3px 7px;border:1px solid var(--line);border-radius:3px;color:var(--muted)}
 
-.banner-mock{width:92%;aspect-ratio:4/1;max-width:100%;background:#111;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6%;padding:0 6%;position:relative;outline:2px dashed #FFCC00;outline-offset:-10px}
+.banner-mock{width:92%;aspect-ratio:4/1;max-width:100%;background:#111;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6%;padding:0 6%;position:relative;outline:2px dashed #FCEF58;outline-offset:-10px}
 .banner-mock .wm .top{font-size:clamp(22px,3vw,34px);color:#F2F0EA}
-.banner-mock .wm .btm{font-size:8px;color:#FFCC00}
-.banner-mock .msg{font-family:var(--display);font-weight:900;text-transform:uppercase;color:#FFCC00;font-size:clamp(16px,2.4vw,28px);line-height:.95}
+.banner-mock .wm .btm{font-size:8px;color:#FCEF58}
+.banner-mock .msg{font-family:var(--display);font-weight:900;text-transform:uppercase;color:#FCEF58;font-size:clamp(16px,2.4vw,28px);line-height:.95}
 .grom{position:absolute;width:7px;height:7px;border-radius:50%;border:1.5px solid #888;background:#2a2a2a}
 .tee{width:150px;height:160px;max-width:100%;background:#111;clip-path:polygon(28% 0,40% 6%,60% 6%,72% 0,100% 16%,88% 36%,80% 31%,80% 100%,20% 100%,20% 31%,12% 36%,0 16%);display:grid;place-items:center;padding-top:20px}
-.tee .wm .top{font-size:26px;color:#FFCC00}.tee .wm .btm{font-size:6px;color:#F2F0EA;margin-top:3px}
-.jersey{width:150px;height:170px;max-width:100%;background:repeating-linear-gradient(-35deg,#111 0 12px,#FFCC00 12px 15px,#111 15px 30px);clip-path:polygon(26% 0,40% 8%,60% 8%,74% 0,100% 12%,100% 34%,82% 34%,82% 100%,18% 100%,18% 34%,0 34%,0 12%);display:grid;place-items:center}
-.jersey b{font-family:var(--display);font-weight:900;font-size:64px;color:#F2F0EA;-webkit-text-stroke:2px #FFCC00}
-.sign{width:86%;max-width:100%;aspect-ratio:3/1;background:#FFCC00;border-radius:3px;display:grid;place-items:center}
+.tee .wm .top{font-size:26px;color:#FCEF58}.tee .wm .btm{font-size:6px;color:#F2F0EA;margin-top:3px}
+.jersey{width:150px;height:170px;max-width:100%;background:repeating-linear-gradient(-35deg,#111 0 12px,#FCEF58 12px 15px,#111 15px 30px);clip-path:polygon(26% 0,40% 8%,60% 8%,74% 0,100% 12%,100% 34%,82% 34%,82% 100%,18% 100%,18% 34%,0 34%,0 12%);display:grid;place-items:center}
+.jersey b{font-family:var(--display);font-weight:900;font-size:64px;color:#F2F0EA;-webkit-text-stroke:2px #FCEF58}
+.sign{width:86%;max-width:100%;aspect-ratio:3/1;background:#FCEF58;border-radius:3px;display:grid;place-items:center}
 .sign .wm .top{font-size:36px;color:#111}.sign .wm .btm{font-size:10px;color:#111}
 .dtf-sheet{width:86%;max-width:100%;aspect-ratio:22/14;background:
   linear-gradient(45deg,#e6e6e6 25%,transparent 25%,transparent 75%,#e6e6e6 75%),linear-gradient(45deg,#e6e6e6 25%,#fff 25%,#fff 75%,#e6e6e6 75%);background-size:16px 16px;background-position:0 0,8px 8px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:10px;border:1px solid #ccc}
-.dtf-sheet div{background:#111;border-radius:2px;display:grid;place-items:center;color:#FFCC00;font-family:var(--display);font-weight:900;font-size:13px}
-.embro{width:120px;height:120px;border-radius:50%;background:#111;display:grid;place-items:center;border:5px solid #FFCC00;box-shadow:0 0 0 3px #111}
-.embro span{font-family:var(--display);font-weight:900;font-size:58px;color:#FFCC00;line-height:1}
+.dtf-sheet div{background:#111;border-radius:2px;display:grid;place-items:center;color:#FCEF58;font-family:var(--display);font-weight:900;font-size:13px}
+.embro{width:120px;height:120px;border-radius:50%;background:#111;display:grid;place-items:center;border:5px solid #FCEF58;box-shadow:0 0 0 3px #111}
+.embro span{font-family:var(--display);font-weight:900;font-size:58px;color:#FCEF58;line-height:1}
 
 .callout{border-left:4px solid var(--gold);background:var(--surface);padding:16px 20px;border-radius:0 6px 6px 0;display:grid;gap:6px}
 ol.decisions{margin:0;padding-left:22px;display:grid;gap:12px}
 ol.decisions li::marker{font-family:var(--mono);color:var(--gold-ink)}
 footer{border-top:1px solid var(--line);padding-block:24px 48px;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#111;color:#FFCC00;font-family:var(--mono);font-size:12px;padding:8px 14px;border-radius:4px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#111;color:#FCEF58;font-family:var(--mono);font-size:12px;padding:8px 14px;border-radius:4px;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
 
 @media (max-width:1000px){
@@ -368,7 +368,7 @@ ol.wo-anat li::marker{font-family:var(--mono);color:var(--gold-ink)}
       <div>Owner <b>Brand &amp; Production</b></div>
       <div>HQ <b>Coral Springs, FL</b></div>
       <div>Handle <b>@joindynasty</b></div>
-      <div>Status <b>Draft v1.4</b></div>
+      <div>Status <b>Draft v1.5</b></div>
     </div>
   </div>
   <div class="strip" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
@@ -459,7 +459,7 @@ ol.wo-anat li::marker{font-family:var(--mono);color:var(--gold-ink)}
         <div class="fam-body">
           <div class="fam-top"><h3>Dynasty Custom</h3><span class="chip confirmed">Master</span></div>
           <p>Custom apparel and print for teams, businesses and events. Every process on the floor.</p>
-          <div class="fam-sw"><span style="background:#FFCC00"></span><div><b>Dynasty Yellow</b><span class="mono">#FFCC00 · 0 20 100 0 · PMS 116 C</span></div></div>
+          <div class="fam-sw"><span style="background:#FCEF58"></span><div><b>Dynasty Yellow</b><span class="mono">#FCEF58 · 0 5 70 0 · PMS 101 C</span></div></div>
           <p class="fam-meta">dynastycustom.com · Roboto family</p>
         </div>
       </div>
@@ -488,7 +488,7 @@ ol.wo-anat li::marker{font-family:var(--mono);color:var(--gold-ink)}
       <thead><tr><th>Element</th><th>Dynasty Custom</th><th>Lacrossewear</th><th>CustomTentCovers</th></tr></thead>
       <tbody>
         <tr><td><strong>Logo</strong></td><td>Circle mark + DYNASTY</td><td>Ring "W" mark stacked over the LACROSSEWEAR wordmark</td><td>Tent icon (Ink body, Tent Orange peaks) beside the "CustomTentCovers.com" wordmark in Ink #0B0E14</td></tr>
-        <tr><td><strong>Accent</strong></td><td><span class="dot" style="background:#FFCC00"></span>#FFCC00</td><td><span class="dot" style="background:#FF6600"></span>#FF6600</td><td><span class="dot" style="background:#FF4A1C"></span>#FF4A1C · hover #E03A10</td></tr>
+        <tr><td><strong>Accent</strong></td><td><span class="dot" style="background:#FCEF58"></span>#FCEF58</td><td><span class="dot" style="background:#FF6600"></span>#FF6600</td><td><span class="dot" style="background:#FF4A1C"></span>#FF4A1C · hover #E03A10</td></tr>
         <tr><td><strong>Base colors</strong></td><td colspan="2">Black #000000, White, greys (Dynasty: #A6A6A6 / #D4D4D4 · Lacrossewear: #888888 / #ABABAB)</td><td>Ink #0B0E14, Slate #5B6675, light greys #E3E7EF / #F5F7FA</td></tr>
         <tr><td><strong>Typography</strong></td><td colspan="2">Roboto Condensed Black / Bold · Roboto · Roboto Mono SemiBold <span class="chip confirmed">Shared</span></td><td>Inter Black / Bold / Regular <span class="chip inferred">Differs</span></td></tr>
         <tr><td><strong>Texture</strong></td><td>Hex mesh, jersey patterns</td><td>Orange mesh backgrounds</td><td>Clean light surfaces, product renders</td></tr>
@@ -530,17 +530,17 @@ ol.wo-anat li::marker{font-family:var(--mono);color:var(--gold-ink)}
       <div class="logo-stage stage-light"><svg class="logo" style="color:#231F20" role="img" aria-label="Dynasty logo"><use href="#dc-full"/></svg><span class="stage-label" style="color:#5C5E62">A · Primary · black on light</span></div>
       <div class="logo-stage stage-dark"><svg class="logo" style="color:#FFFFFF" role="img" aria-label="Dynasty logo"><use href="#dc-full"/></svg><span class="stage-label" style="color:#B9B6AD">B · Reverse · all white on black</span></div>
       <div class="logo-stage stage-gold"><svg class="logo" style="color:#000000" role="img" aria-label="Dynasty logo"><use href="#dc-full"/></svg><span class="stage-label" style="color:#3a3000">C · Black on Dynasty Yellow</span></div>
-      <div class="logo-stage stage-dark"><svg class="logo" style="color:#FFFFFF;--mk:#FFCC00" role="img" aria-label="Dynasty logo"><use href="#dc-full"/></svg><span class="stage-label" style="color:#B9B6AD">D · Accent · yellow mark, white wordmark</span></div>
+      <div class="logo-stage stage-dark"><svg class="logo" style="color:#FFFFFF;--mk:#FCEF58" role="img" aria-label="Dynasty logo"><use href="#dc-full"/></svg><span class="stage-label" style="color:#B9B6AD">D · Accent · yellow mark, white wordmark</span></div>
       <div class="logo-stage stage-light"><svg class="mark" style="color:#231F20" role="img" aria-label="Dynasty mark"><use href="#dc-mark"/></svg><span class="stage-label" style="color:#5C5E62">E · Compact mark</span></div>
-      <div class="logo-stage stage-dark"><svg class="mark" style="color:#FFCC00" role="img" aria-label="Dynasty mark"><use href="#dc-mark"/></svg><span class="stage-label" style="color:#B9B6AD">E · Compact mark, yellow on black</span></div>
+      <div class="logo-stage stage-dark"><svg class="mark" style="color:#FCEF58" role="img" aria-label="Dynasty mark"><use href="#dc-mark"/></svg><span class="stage-label" style="color:#B9B6AD">E · Compact mark, yellow on black</span></div>
     </div>
     <div class="tbl"><table>
       <thead><tr><th>Version</th><th>Use it for</th><th>Notes</th></tr></thead>
       <tbody>
         <tr><td>A · Primary</td><td>Paperwork, invoices, light garments, white banners</td><td>Default on light backgrounds. Master file color #231F20. <span class="chip confirmed">Confirmed</span></td></tr>
         <tr><td>B · Reverse</td><td>Black garments, dark banners, website nav and footer, social posts, vehicles</td><td>All white. This is how the landing page uses it today. <span class="chip confirmed">Confirmed</span></td></tr>
-        <tr><td>C · On yellow</td><td>Full-bleed yellow bands, event tents, stickers, promos</td><td>Logo in solid black on #FFCC00. <span class="chip proposed">Proposed</span></td></tr>
-        <tr><td>D · Accent</td><td>Staff apparel, social avatars on black, trade-show walls</td><td>Yellow circle mark, white wordmark, on black only. Not in use yet. <span class="chip proposed">Proposed</span></td></tr>
+        <tr><td>C · On yellow</td><td>Full-bleed yellow bands, event tents, stickers, promos</td><td>Logo in solid black on #FCEF58. <span class="chip proposed">Proposed</span></td></tr>
+        <tr><td>D · Accent</td><td>Staff apparel, social avatars on black, trade-show walls</td><td>Yellow circle mark, white wordmark, on black or dark photos only. This is the official logo file from Dynasty (DC_Logo_Accent_Yellow-White). <span class="chip confirmed">Confirmed</span></td></tr>
         <tr><td>One color</td><td>One-screen screen printing, cut vinyl, one-thread embroidery, laser engraving</td><td>Versions A and B already are one color. Any single ink is fine when the job is one color.</td></tr>
         <tr><td>E · Compact mark</td><td>Favicon, social avatar, hat sides, hang tags, neck labels, sleeve hits, jersey hem tags</td><td>Only when the full logo would fall below its minimum size, or as a secondary hit on a piece that already carries the full logo.</td></tr>
       </tbody>
@@ -579,10 +579,10 @@ ol.wo-anat li::marker{font-family:var(--mono);color:var(--gold-ink)}
     <div class="grid3">
       <div class="dont"><div class="logo-stage stage-light"><svg class="logo" style="color:#231F20;transform:scaleX(1.35);width:200px" role="img" aria-label="Dynasty logo"><use href="#dc-full"/></svg></div><b>✕ DON'T</b><p>Stretch, squash or condense the logo. Scale it proportionally only.</p></div>
       <div class="dont"><div class="logo-stage stage-light"><svg class="logo" style="color:#0057B8;--mk:#E4002B;width:240px" role="img" aria-label="Dynasty logo"><use href="#dc-full"/></svg></div><b>✕ DON'T</b><p>Recolor it outside the palette, or split it into new color combinations.</p></div>
-      <div class="dont"><div class="logo-stage stage-light"><svg class="logo" style="color:#FFCC00;width:240px" role="img" aria-label="Dynasty logo"><use href="#dc-full"/></svg></div><b>✕ DON'T</b><p>Put the yellow logo on white or light grey. Contrast is 1.5 : 1, and it disappears on banners in daylight.</p></div>
+      <div class="dont"><div class="logo-stage stage-light"><svg class="logo" style="color:#FCEF58;width:240px" role="img" aria-label="Dynasty logo"><use href="#dc-full"/></svg></div><b>✕ DON'T</b><p>Put the yellow logo on white or light grey. Contrast is 1.2 : 1, and it disappears on banners in daylight.</p></div>
       <div class="dont"><div class="logo-stage" style="background:repeating-linear-gradient(-35deg,#c33 0 18px,#36c 18px 36px)"><svg class="logo" style="color:#fff;width:240px" role="img" aria-label="Dynasty logo"><use href="#dc-full"/></svg></div><b>✕ DON'T</b><p>Place it on busy photos or patterns without a solid plate behind it.</p></div>
       <div class="dont"><div class="logo-stage stage-light"><svg class="logo" style="color:#231F20;transform:rotate(-12deg);width:220px" role="img" aria-label="Dynasty logo"><use href="#dc-full"/></svg></div><b>✕ DON'T</b><p>Rotate, arc or warp it. Sleeve hits run along the arm at 90°, nothing in between.</p></div>
-      <div class="dont"><div class="logo-stage stage-light"><svg class="logo" style="color:#231F20;filter:drop-shadow(3px 3px 0 #FFCC00) drop-shadow(4px 4px 4px rgba(0,0,0,.45));width:240px" role="img" aria-label="Dynasty logo"><use href="#dc-full"/></svg></div><b>✕ DON'T</b><p>Add shadows, outlines, bevels or glows. Use the supplied file as it is.</p></div>
+      <div class="dont"><div class="logo-stage stage-light"><svg class="logo" style="color:#231F20;filter:drop-shadow(3px 3px 0 #FCEF58) drop-shadow(4px 4px 4px rgba(0,0,0,.45));width:240px" role="img" aria-label="Dynasty logo"><use href="#dc-full"/></svg></div><b>✕ DON'T</b><p>Add shadows, outlines, bevels or glows. Use the supplied file as it is.</p></div>
     </div>
   </section>
 
@@ -590,31 +590,32 @@ ol.wo-anat li::marker{font-family:var(--mono);color:var(--gold-ink)}
   <section id="color">
     <div class="sec-head"><span class="eyebrow">04</span><div class="row"><h2>Color</h2><div class="chips"><span class="chip confirmed">Confirmed in Figma</span><span class="chip proposed">Print values proposed</span></div></div></div>
     <p class="lead">Black and yellow are the brand. The Dynasty designs alternate black sections with full-bleed yellow bands, supported by dark surfaces and two greys. Click any HEX or RGB value to copy it.</p>
+    <div class="callout"><strong>Yellow updated in v1.5 (December 10, 2026)</strong><p>Dynasty Yellow is now <span class="mono">#FCEF58</span>, the yellow in the official logo file. It replaces <span class="mono">#FFCC00</span> in every piece: logos, posts, templates and print specs. The new yellow is lighter, so it is even stronger on black (17.6 : 1) but almost invisible on white (1.2 : 1). On white or light grey, never set yellow text or a yellow logo; use a solid yellow block with black type on it instead.</p></div>
     <div class="swatches" id="swatches"></div>
     <h3>Proportion</h3>
     <div class="ratio" aria-label="Color proportion">
       <div style="flex:50;background:#000;color:#fff">Black + dark surfaces 50%</div>
       <div style="flex:20;background:#fff;color:#000">White 20%</div>
       <div style="flex:10;background:#D4D4D4;color:#000">Greys</div>
-      <div style="flex:20;background:#FFCC00;color:#000">Yellow 20%</div>
+      <div style="flex:20;background:#FCEF58;color:#000">Yellow 20%</div>
     </div>
     <p>Black leads. Yellow is the energy: full-bleed bands, headline words, buttons, stripes. Keep yellow to about a fifth of any piece. A layout that is mostly yellow loses the black-first look of the current designs.</p>
     <h3>Approved pairings</h3>
     <div class="pairs">
-      <div class="pair" style="background:#000;color:#FFCC00"><strong>Yellow on Black</strong><span style="color:#E8E4D8">Contrast 13.9 : 1 · AAA</span></div>
+      <div class="pair" style="background:#000;color:#FCEF58"><strong>Yellow on Black</strong><span style="color:#E8E4D8">Contrast 17.6 : 1 · AAA</span></div>
       <div class="pair" style="background:#fff;color:#000"><strong>Black on White</strong><span>Contrast 21 : 1 · AAA</span></div>
-      <div class="pair" style="background:#FFCC00;color:#000"><strong>Black on Yellow</strong><span>Contrast 13.9 : 1 · AAA</span></div>
-      <div class="pair" style="background:#232323;color:#FFCC00"><strong>Yellow on Carbon</strong><span style="color:#B9B6AD">Contrast 10.4 : 1 · AAA</span></div>
+      <div class="pair" style="background:#FCEF58;color:#000"><strong>Black on Yellow</strong><span>Contrast 17.6 : 1 · AAA</span></div>
+      <div class="pair" style="background:#232323;color:#FCEF58"><strong>Yellow on Carbon</strong><span style="color:#B9B6AD">Contrast 13.2 : 1 · AAA</span></div>
     </div>
     <div class="grid2">
       <div class="panel">
         <h4>Print color rules</h4>
         <ul class="clean">
           <li><strong>Large black areas</strong> (banners, posters) use rich black C60 M40 Y40 K100. Small text uses K100 only, to avoid registration fringes.</li>
-          <li><strong>Screen printing</strong> matches yellow to Pantone 116 C. Keep a physical ink drawdown on file and check every new ink batch against it.</li>
-          <li><strong>Sublimation</strong> shifts with fabric and heat. Yellow uses the closest chart swatch, 42 YELLOW or 43 ATHLETIC GOLD, from our chart and is proofed on the actual fabric.</li>
+          <li><strong>Screen printing</strong> matches yellow to Pantone 101 C. Keep a physical ink drawdown on file and check every new ink batch against it.</li>
+          <li><strong>Sublimation</strong> shifts with fabric and heat. Yellow uses the closest chart swatch, 42 YELLOW, from our chart (43 ATHLETIC GOLD is now too dark) and is proofed on the actual fabric.</li>
           <li><strong>DTF and DTG</strong> use the CMYK values through the RIP's ICC profile. Print a yellow test patch on each new film or garment color.</li>
-          <li><strong>Embroidery</strong> uses the nearest yellow thread to Pantone 116 C. Record the brand and number here once chosen.</li>
+          <li><strong>Embroidery</strong> uses the nearest yellow thread to Pantone 101 C. Record the brand and number here once chosen.</li>
         </ul>
       </div>
       <div class="panel">
@@ -779,14 +780,14 @@ ol.wo-anat li::marker{font-family:var(--mono);color:var(--gold-ink)}
           <li>Cut vinyl uses version D (one color). Thinnest stroke <strong>≥ 1/16 in (1.6 mm)</strong> so it survives weeding.</li>
           <li>Printed vinyl and decals follow the large-format rules above, with a 0.125 in contour cut offset.</li>
           <li>Vehicle wraps: logo on both doors and the rear, sized by the letter-height rule in section 05.</li>
-          <li>Stock vinyl colors to keep on hand: matte black, white, and the closest yellow to Pantone 116 C.</li>
+          <li>Stock vinyl colors to keep on hand: matte black, white, and the closest yellow to Pantone 101 C.</li>
         </ul>
         <div class="specs"><span>Vector only</span><span>Single path, no overlaps</span><span>Mirrored for heat-transfer vinyl</span></div>
       </div>
     </div>
 
     <div class="app">
-      <div class="mock" style="background:#ECEBE7"><div class="dtf-sheet"><div>DYN</div><div>DYN</div><div><svg class="mark" style="color:#FFCC00;width:60%;height:60%" role="img" aria-label="Dynasty mark"><use href="#dc-mark"/></svg></div><div>DYN</div><div><svg class="mark" style="color:#FFCC00;width:60%;height:60%" role="img" aria-label="Dynasty mark"><use href="#dc-mark"/></svg></div><div>DYN</div><div>DYN</div><div><svg class="mark" style="color:#FFCC00;width:60%;height:60%" role="img" aria-label="Dynasty mark"><use href="#dc-mark"/></svg></div></div></div>
+      <div class="mock" style="background:#ECEBE7"><div class="dtf-sheet"><div>DYN</div><div>DYN</div><div><svg class="mark" style="color:#FCEF58;width:60%;height:60%" role="img" aria-label="Dynasty mark"><use href="#dc-mark"/></svg></div><div>DYN</div><div><svg class="mark" style="color:#FCEF58;width:60%;height:60%" role="img" aria-label="Dynasty mark"><use href="#dc-mark"/></svg></div><div>DYN</div><div>DYN</div><div><svg class="mark" style="color:#FCEF58;width:60%;height:60%" role="img" aria-label="Dynasty mark"><use href="#dc-mark"/></svg></div></div></div>
       <div style="display:grid;gap:10px;align-content:start">
         <h3>DTF (direct to film)</h3>
         <ul>
@@ -801,16 +802,16 @@ ol.wo-anat li::marker{font-family:var(--mono);color:var(--gold-ink)}
     </div>
 
     <div class="app">
-      <div class="mock" style="background:#DCDAD4"><div class="tee"><svg class="logo" style="color:#fff;--mk:#FFCC00;width:62%" role="img" aria-label="Dynasty logo"><use href="#dc-full"/></svg></div></div>
+      <div class="mock" style="background:#DCDAD4"><div class="tee"><svg class="logo" style="color:#fff;--mk:#FCEF58;width:62%" role="img" aria-label="Dynasty logo"><use href="#dc-full"/></svg></div></div>
       <div style="display:grid;gap:10px;align-content:start">
         <h3>DTG (direct to garment) &amp; screen printing</h3>
         <ul>
           <li><strong>DTG:</strong> 100% cotton or high-cotton blends. Pretreat dark garments. Yellow is checked on a test shirt for each new garment color.</li>
-          <li><strong>Screen printing:</strong> spot colors only. Brand jobs are 1 color (black or white) or 2 colors (black/white + Pantone 116 C).</li>
+          <li><strong>Screen printing:</strong> spot colors only. Brand jobs are 1 color (black or white) or 2 colors (black/white + Pantone 101 C).</li>
           <li>Minimum line weight for screens: <strong>1 pt (0.35 mm)</strong> positive, 1.5 pt reversed out.</li>
           <li>Standard placements: left chest 3.5–4 in, full front 10–12 in, upper back 12 in, sleeve 3 in.</li>
         </ul>
-        <div class="specs"><span>DTG: PNG 300 dpi</span><span>Screen: vector, spot channels</span><span>Pantone 116 C / Black C</span></div>
+        <div class="specs"><span>DTG: PNG 300 dpi</span><span>Screen: vector, spot channels</span><span>Pantone 101 C / Black C</span></div>
       </div>
     </div>
 
@@ -829,7 +830,7 @@ ol.wo-anat li::marker{font-family:var(--mono);color:var(--gold-ink)}
     </div>
 
     <div class="app">
-      <div class="mock" style="background:#DCDAD4"><div class="embro"><svg class="mark" style="color:#FFCC00;width:70px;height:70px" role="img" aria-label="Dynasty mark"><use href="#dc-mark"/></svg></div></div>
+      <div class="mock" style="background:#DCDAD4"><div class="embro"><svg class="mark" style="color:#FCEF58;width:70px;height:70px" role="img" aria-label="Dynasty mark"><use href="#dc-mark"/></svg></div></div>
       <div style="display:grid;gap:10px;align-content:start">
         <h3>Embroidery &amp; hats</h3>
         <ul>
@@ -877,7 +878,7 @@ ol.wo-anat li::marker{font-family:var(--mono);color:var(--gold-ink)}
           <li><strong>Body:</strong> Roboto Regular 10/14 pt, black. Headings Roboto Condensed Bold 12 pt, uppercase.</li>
           <li><strong>Footer:</strong> contact line in Roboto Mono 7.5 pt, grey #5C5E62, separated by a 0.5 pt rule.</li>
         </ul>
-        <div class="specs"><span>Google Docs / Word template</span><span>PDF/X-4 for print</span><span>K100 + PMS 116 C</span></div>
+        <div class="specs"><span>Google Docs / Word template</span><span>PDF/X-4 for print</span><span>K100 + PMS 101 C</span></div>
       </div>
     </div>
 
@@ -936,7 +937,7 @@ ol.wo-anat li::marker{font-family:var(--mono);color:var(--gold-ink)}
           <table cellpadding="0" cellspacing="0" border="0" style="font-family:Arial,Helvetica,sans-serif;color:#111111;border-collapse:collapse">
             <tr><td style="padding:0 0 2px 0;font-size:14px;font-weight:bold;letter-spacing:0.02em;text-transform:uppercase;color:#111111">First Last</td></tr>
             <tr><td style="padding:0 0 10px 0;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#5C5E62">DTF Operations · Dynasty Custom</td></tr>
-            <tr><td style="padding:0 0 10px 0;border-left:3px solid #FFCC00;padding-left:10px;font-size:12px;line-height:18px;color:#111111">954-800-0619<br><a href="https://dynastycustom.com" style="color:#111111;text-decoration:none">dynastycustom.com</a> · <a href="https://instagram.com/joindynasty" style="color:#111111;text-decoration:none">@joindynasty</a></td></tr>
+            <tr><td style="padding:0 0 10px 0;border-left:3px solid #FCEF58;padding-left:10px;font-size:12px;line-height:18px;color:#111111">954-800-0619<br><a href="https://dynastycustom.com" style="color:#111111;text-decoration:none">dynastycustom.com</a> · <a href="https://instagram.com/joindynasty" style="color:#111111;text-decoration:none">@joindynasty</a></td></tr>
             <tr><td style="padding:0"><svg class="logo" style="color:#231F20;width:180px" role="img" aria-label="Dynasty logo"><use href="#dc-full"/></svg></td></tr>
           </table>
         </div>
@@ -963,14 +964,14 @@ ol.wo-anat li::marker{font-family:var(--mono);color:var(--gold-ink)}
     <h3>Family brands</h3>
     <p>Lacrossewear and CustomTentCovers use the same templates. Swap the logo and the accent color; keep everything else.</p>
     <div class="fam-st">
-      <div class="bc bc-front"><svg class="logo" style="color:#FFFFFF;width:62%" role="img" aria-label="Dynasty logo"><use href="#dc-full"/></svg><span class="bc-edge" style="background:#FFCC00"></span></div>
+      <div class="bc bc-front"><svg class="logo" style="color:#FFFFFF;width:62%" role="img" aria-label="Dynasty logo"><use href="#dc-full"/></svg><span class="bc-edge" style="background:#FCEF58"></span></div>
       <div class="bc bc-front"><svg style="color:#fff;width:34%;height:auto;aspect-ratio:232/174" role="img" aria-label="Lacrossewear logo"><use href="#lw-stack"/></svg><span class="bc-edge" style="background:#FF6600"></span></div>
       <div class="bc bc-front" style="background:#F5F7FA;outline:1px solid var(--line)"><svg style="width:74%;height:auto;aspect-ratio:1087/174" role="img" aria-label="CustomTentCovers.com logo"><use href="#ctc-full"/></svg><span class="bc-edge" style="background:#FF4A1C"></span></div>
     </div>
     <div class="tbl"><table>
       <thead><tr><th>Piece</th><th>Dynasty Custom</th><th>Lacrossewear</th><th>CustomTentCovers</th></tr></thead>
       <tbody>
-        <tr><td>Letterhead bar, card edge, total bar, signature rule</td><td><span class="dot" style="background:#FFCC00"></span>#FFCC00</td><td><span class="dot" style="background:#FF6600"></span>#FF6600</td><td><span class="dot" style="background:#FF4A1C"></span>#FF4A1C</td></tr>
+        <tr><td>Letterhead bar, card edge, total bar, signature rule</td><td><span class="dot" style="background:#FCEF58"></span>#FCEF58</td><td><span class="dot" style="background:#FF6600"></span>#FF6600</td><td><span class="dot" style="background:#FF4A1C"></span>#FF4A1C</td></tr>
         <tr><td>Card front</td><td>Black, white logo</td><td>Black, white stacked logo</td><td>Light grey #F5F7FA, full-color logo</td></tr>
         <tr><td>Email logo file</td><td class="mono">DC_Email_Logo.png</td><td class="mono">LW_Email_Logo.png (120 px wide)</td><td class="mono">CTC_Email_Logo.png</td></tr>
         <tr><td>Footer endorsement</td><td>None</td><td colspan="2">"A Dynasty brand" line with the Dynasty mark, Roboto Mono 7 pt (section 02)</td></tr>
@@ -982,7 +983,7 @@ ol.wo-anat li::marker{font-family:var(--mono);color:var(--gold-ink)}
         <tr><td>#10 envelope</td><td class="mono">9.5 × 4.125 in</td><td>A, 1.5 in, top left</td><td>Return address in Roboto 8 pt under the logo. No yellow.</td></tr>
         <tr><td>Shipping label</td><td class="mono">4 × 6 in</td><td>A, 1.5 in</td><td>Order number in Roboto Mono, large.</td></tr>
         <tr><td>Packing slip</td><td class="mono">US Letter</td><td>A, top left</td><td>Same layout as the invoice, without prices. Include "Thank you" and @joindynasty.</td></tr>
-        <tr><td>Hang tag / thank-you card</td><td class="mono">2 × 3.5 in</td><td>Compact mark on yellow</td><td>Black on #FFCC00, website on the back.</td></tr>
+        <tr><td>Hang tag / thank-you card</td><td class="mono">2 × 3.5 in</td><td>Compact mark on yellow</td><td>Black on #FCEF58, website on the back.</td></tr>
         <tr><td>Name badge / lanyard</td><td class="mono">3 × 4 in</td><td>B, on black</td><td>First name in Roboto Condensed Black, department in Roboto Mono.</td></tr>
       </tbody>
     </table></div>
@@ -997,7 +998,7 @@ ol.wo-anat li::marker{font-family:var(--mono);color:var(--gold-ink)}
       <figure class="oi"><div class="oi-stage oi-badge"><div class="badge"><div class="lanyard"></div><div class="badge-card"><svg class="logo" style="color:#FFFFFF;width:72%;" aria-hidden="true"><use href="#dc-full"/></svg><b>First</b><span>DTF Operations</span></div></div></div><figcaption><div class="oi-top"><h4>Lanyard &amp; badge</h4><span class="chip confirmed">In-house</span></div><p>Black lanyard with the wordmark repeated in yellow. Badge 3 × 4 in, black, first name large.</p><span class="oi-method">Sublimation (lanyard)</span></figcaption></figure>
       <figure class="oi"><div class="oi-stage oi-mat"><div class="mat"><div class="mat-hex"></div><svg class="logo" style="color:#FFFFFF;width:30%;position:absolute;right:7%;bottom:12%" aria-hidden="true"><use href="#dc-full"/></svg><span class="mat-edge"></span></div></div><figcaption><div class="oi-top"><h4>Desk mat</h4><span class="chip confirmed">In-house</span></div><p>31.5 × 12 in, hex-mesh pattern on black, white logo bottom right, yellow stitched edge.</p><span class="oi-method">Sublimation</span></figcaption></figure>
       <figure class="oi"><div class="oi-stage oi-tote"><div class="tote"><div class="tote-h"></div><div class="tote-bag"><svg class="mark" style="color:#000;width:46%;height:46%;" aria-hidden="true"><use href="#dc-mark"/></svg><b>Custom Made Simple</b></div></div></div><figcaption><div class="oi-top"><h4>Tote bag</h4><span class="chip confirmed">In-house</span></div><p>Natural canvas, 15 × 16 in. Compact mark and tagline in black. Doubles as a sample bag for customers.</p><span class="oi-method">DTF / screen print</span></figcaption></figure>
-      <figure class="oi"><div class="oi-stage oi-stick"><div class="stickers"><span class="st1"><svg class="mark" style="color:#FFCC00;width:70%;height:70%;" aria-hidden="true"><use href="#dc-mark"/></svg></span><span class="st2"><svg class="logo" style="color:#000;width:82%;" aria-hidden="true"><use href="#dc-full"/></svg></span><span class="st3">@joindynasty</span></div></div><figcaption><div class="oi-top"><h4>Stickers</h4><span class="chip confirmed">In-house</span></div><p>Die-cut vinyl: compact mark on black, logo on yellow, and the handle. Goes in every order box.</p><span class="oi-method">Printed vinyl + contour cut</span></figcaption></figure>
+      <figure class="oi"><div class="oi-stage oi-stick"><div class="stickers"><span class="st1"><svg class="mark" style="color:#FCEF58;width:70%;height:70%;" aria-hidden="true"><use href="#dc-mark"/></svg></span><span class="st2"><svg class="logo" style="color:#000;width:82%;" aria-hidden="true"><use href="#dc-full"/></svg></span><span class="st3">@joindynasty</span></div></div><figcaption><div class="oi-top"><h4>Stickers</h4><span class="chip confirmed">In-house</span></div><p>Die-cut vinyl: compact mark on black, logo on yellow, and the handle. Goes in every order box.</p><span class="oi-method">Printed vinyl + contour cut</span></figcaption></figure>
     </div>
     <ul class="clean">
       <li>One logo hit per item. Add the compact mark as a second hit only on items larger than a notebook.</li>
@@ -1029,7 +1030,7 @@ ol.wo-anat li::marker{font-family:var(--mono);color:var(--gold-ink)}
       </div>
     </div>
     <h3>Department codes</h3>
-    <div class="wo-depts"><div class="wo-dept"><b style="background:#FFCC00;color:#000">DTF</b><span>Direct to Film</span><span class="mono">Dynasty Yellow</span></div><div class="wo-dept"><b style="background:#00A3E0;color:#000">DTG</b><span>Direct to Garment</span><span class="mono">#00A3E0</span></div><div class="wo-dept"><b style="background:#E4002B;color:#fff">SUB</b><span>Sublimation</span><span class="mono">#E4002B</span></div><div class="wo-dept"><b style="background:#1F9D55;color:#fff">SCR</b><span>Screen Printing</span><span class="mono">#1F9D55</span></div></div>
+    <div class="wo-depts"><div class="wo-dept"><b style="background:#FCEF58;color:#000">DTF</b><span>Direct to Film</span><span class="mono">Dynasty Yellow</span></div><div class="wo-dept"><b style="background:#00A3E0;color:#000">DTG</b><span>Direct to Garment</span><span class="mono">#00A3E0</span></div><div class="wo-dept"><b style="background:#E4002B;color:#fff">SUB</b><span>Sublimation</span><span class="mono">#E4002B</span></div><div class="wo-dept"><b style="background:#1F9D55;color:#fff">SCR</b><span>Screen Printing</span><span class="mono">#1F9D55</span></div></div>
     <p>These colors are operational only, for sorting tickets on the floor. They never appear in marketing or on products. The large code letters keep the sheet readable when printed in black and white.</p>
     <h3>Rules</h3>
     <ul class="clean">
@@ -1059,11 +1060,11 @@ ol.wo-anat li::marker{font-family:var(--mono);color:var(--gold-ink)}
     </table></div>
     <div class="panel">
       <h4>Master logo package</h4>
-      <p>The files are in the shared project folder <span class="mono">dynasty-brand/logos/</span>. "Gold" in the file names means Dynasty Yellow #FFCC00.</p>
-      <p><a href="logos/Dynasty_Logos.zip" download style="display:inline-block;background:#FFCC00;color:#111;font-family:var(--mono);font-weight:600;padding:8px 14px;border-radius:4px;text-decoration:none">Download all logos (.zip)</a></p><p class="mono" style="font-size:12px;line-height:1.9">
-<a href="logos/CTC_Email_Logo.png" download>CTC_Email_Logo.png</a> · <a href="logos/CTC_Logo_Primary.svg" download>CTC_Logo_Primary.svg</a> · <a href="logos/CTC_Wordmark_Ink.svg" download>CTC_Wordmark_Ink.svg</a> · <a href="logos/DC_Email_Logo.png" download>DC_Email_Logo.png</a> · <a href="logos/DC_Logo_Gold.png" download>DC_Logo_Gold.png</a> · <a href="logos/DC_Logo_Gold.svg" download>DC_Logo_Gold.svg</a> · <a href="logos/DC_Logo_Primary_Black.png" download>DC_Logo_Primary_Black.png</a> · <a href="logos/DC_Logo_Primary_Black.svg" download>DC_Logo_Primary_Black.svg</a> · <a href="logos/DC_Logo_Reverse_White.png" download>DC_Logo_Reverse_White.png</a> · <a href="logos/DC_Logo_Reverse_White.svg" download>DC_Logo_Reverse_White.svg</a> · <a href="logos/DC_Mark_Black.png" download>DC_Mark_Black.png</a> · <a href="logos/DC_Mark_Black.svg" download>DC_Mark_Black.svg</a> · <a href="logos/DC_Mark_Gold.png" download>DC_Mark_Gold.png</a> · <a href="logos/DC_Mark_Gold.svg" download>DC_Mark_Gold.svg</a> · <a href="logos/DC_Mark_White.png" download>DC_Mark_White.png</a> · <a href="logos/DC_Mark_White.svg" download>DC_Mark_White.svg</a> · <a href="logos/DC_Wordmark_Black.png" download>DC_Wordmark_Black.png</a> · <a href="logos/DC_Wordmark_Black.svg" download>DC_Wordmark_Black.svg</a> · <a href="logos/DC_Wordmark_White.png" download>DC_Wordmark_White.png</a> · <a href="logos/DC_Wordmark_White.svg" download>DC_Wordmark_White.svg</a> · <a href="logos/LW_Email_Logo.png" download>LW_Email_Logo.png</a> · <a href="logos/LW_Logo_Stacked_Black.svg" download>LW_Logo_Stacked_Black.svg</a> · <a href="logos/LW_Mark_Black.png" download>LW_Mark_Black.png</a> · <a href="logos/LW_Mark_Black.svg" download>LW_Mark_Black.svg</a> · <a href="logos/LW_Mark_White.png" download>LW_Mark_White.png</a> · <a href="logos/LW_Mark_White.svg" download>LW_Mark_White.svg</a>
+      <p>The files are in the shared project folder <span class="mono">dynasty-brand/logos/</span>. "Gold" in the file names means Dynasty Yellow #FCEF58.</p>
+      <p><a href="logos/Dynasty_Logos.zip" download style="display:inline-block;background:#FCEF58;color:#111;font-family:var(--mono);font-weight:600;padding:8px 14px;border-radius:4px;text-decoration:none">Download all logos (.zip)</a></p><p class="mono" style="font-size:12px;line-height:1.9">
+<a href="logos/CTC_Email_Logo.png" download>CTC_Email_Logo.png</a> · <a href="logos/CTC_Logo_Primary.svg" download>CTC_Logo_Primary.svg</a> · <a href="logos/CTC_Wordmark_Ink.svg" download>CTC_Wordmark_Ink.svg</a> · <a href="logos/DC_Email_Logo.png" download>DC_Email_Logo.png</a> · <a href="logos/DC_Logo_Accent_Yellow-White.svg" download>DC_Logo_Accent_Yellow-White.svg</a> · <a href="logos/DC_Logo_Accent_Yellow-White.png" download>DC_Logo_Accent_Yellow-White.png</a> · <a href="logos/DC_Logo_Gold.png" download>DC_Logo_Gold.png</a> · <a href="logos/DC_Logo_Gold.svg" download>DC_Logo_Gold.svg</a> · <a href="logos/DC_Logo_Primary_Black.png" download>DC_Logo_Primary_Black.png</a> · <a href="logos/DC_Logo_Primary_Black.svg" download>DC_Logo_Primary_Black.svg</a> · <a href="logos/DC_Logo_Reverse_White.png" download>DC_Logo_Reverse_White.png</a> · <a href="logos/DC_Logo_Reverse_White.svg" download>DC_Logo_Reverse_White.svg</a> · <a href="logos/DC_Mark_Black.png" download>DC_Mark_Black.png</a> · <a href="logos/DC_Mark_Black.svg" download>DC_Mark_Black.svg</a> · <a href="logos/DC_Mark_Gold.png" download>DC_Mark_Gold.png</a> · <a href="logos/DC_Mark_Gold.svg" download>DC_Mark_Gold.svg</a> · <a href="logos/DC_Mark_White.png" download>DC_Mark_White.png</a> · <a href="logos/DC_Mark_White.svg" download>DC_Mark_White.svg</a> · <a href="logos/DC_Wordmark_Black.png" download>DC_Wordmark_Black.png</a> · <a href="logos/DC_Wordmark_Black.svg" download>DC_Wordmark_Black.svg</a> · <a href="logos/DC_Wordmark_White.png" download>DC_Wordmark_White.png</a> · <a href="logos/DC_Wordmark_White.svg" download>DC_Wordmark_White.svg</a> · <a href="logos/LW_Email_Logo.png" download>LW_Email_Logo.png</a> · <a href="logos/LW_Logo_Stacked_Black.svg" download>LW_Logo_Stacked_Black.svg</a> · <a href="logos/LW_Mark_Black.png" download>LW_Mark_Black.png</a> · <a href="logos/LW_Mark_Black.svg" download>LW_Mark_Black.svg</a> · <a href="logos/LW_Mark_White.png" download>LW_Mark_White.png</a> · <a href="logos/LW_Mark_White.svg" download>LW_Mark_White.svg</a>
 </p>
-<p class="mono" style="font-size:13px;line-height:1.8">Ready now (SVG + PNG): DC_Logo_Primary_Black · DC_Logo_Reverse_White · DC_Logo_Gold · DC_Mark_Black · DC_Mark_White · DC_Mark_Gold · DC_Wordmark_Black · DC_Wordmark_White<br>Still to make: .ai · .pdf · .dst (mark only, for embroidery)</p>
+<p class="mono" style="font-size:13px;line-height:1.8">Ready now (SVG + PNG): DC_Logo_Accent_Yellow-White (official) · DC_Logo_Primary_Black · DC_Logo_Reverse_White · DC_Logo_Gold · DC_Mark_Black · DC_Mark_White · DC_Mark_Gold · DC_Wordmark_Black · DC_Wordmark_White<br>Still to make: .ai · .pdf · .dst (mark only, for embroidery)</p>
     </div>
   </section>
 
@@ -1073,8 +1074,8 @@ ol.wo-anat li::marker{font-family:var(--mono);color:var(--gold-ink)}
     <p class="lead">These need an answer from management before version 1.0 is final.</p>
     <ol class="decisions">
       <li><strong>"Custom" in the logo.</strong> The master logo reads DYNASTY only. Decide whether that stays, or whether a "DYNASTY CUSTOM" lockup is needed for places where the company name must be explicit.</li>
-      <li><strong>Print matches for yellow.</strong> #FFCC00 is confirmed for screens. Approve Pantone 116 C as the print match, then run test prints on each process (screen ink, DTF, DTG, sublimation fabric, vinyl, thread) and record the results.</li>
-      <li><strong>Yellow logo versions.</strong> Approve versions C and D. Today the designs use the logo only in black or white.</li>
+      <li><strong>Print matches for yellow.</strong> #FCEF58, taken from the official logo file, is confirmed for screens (it replaced #FFCC00 on 2026-12-10). Approve Pantone 101 C as the print match, then run test prints on each process (screen ink, DTF, DTG, sublimation fabric, vinyl, thread) and record the results.</li>
+      <li><strong>Yellow logo versions.</strong> Version D is the official logo file. Approve version C.</li>
       <li><strong>CustomTentCovers alignment.</strong> Approve moving it to the Roboto type system and to #FF4A1C as its only orange.</li>
             <li><strong>Endorsement line.</strong> Approve "A Dynasty brand" and where it appears.</li>
       <li><strong>Dynasty Athletics®.</strong> Decide whether it joins the family with its own page in this book, or is retired in favor of Dynasty Custom.</li>
@@ -1086,7 +1087,7 @@ ol.wo-anat li::marker{font-family:var(--mono);color:var(--gold-ink)}
   </section>
 
   <footer>
-    <span>Dynasty Custom · Brand Standards v1.4 draft · December 2026</span>
+    <span>Dynasty Custom · Brand Standards v1.5 draft · December 2026</span>
     <span class="mono">Coral Springs, FL · @joindynasty</span>
   </footer>
   </main>
@@ -1097,7 +1098,7 @@ ol.wo-anat li::marker{font-family:var(--mono);color:var(--gold-ink)}
 (function(){
   var colors=[
     {name:"Dynasty Black",role:"Primary",hex:"#000000",rgb:"0 0 0",cmyk:"0 0 0 100 · rich 60 40 40 100",pms:"Black C",chart:"1 BLACK",note:"Logo master file: #231F20",fg:"#FFFFFF",src:"confirmed"},
-    {name:"Dynasty Yellow",role:"Primary",hex:"#FFCC00",rgb:"255 204 0",cmyk:"0 20 100 0",pms:"116 C (nearest)",chart:"42 YELLOW / 43 ATHLETIC GOLD",fg:"#000000",src:"confirmed"},
+    {name:"Dynasty Yellow",role:"Primary",hex:"#FCEF58",rgb:"252 239 88",cmyk:"0 5 70 0",pms:"101 C (nearest)",chart:"42 YELLOW (re-check on fabric)",note:"From the official logo file. Replaced #FFCC00 on 2026-12-10",fg:"#000000",src:"confirmed"},
     {name:"White",role:"Primary",hex:"#FFFFFF",rgb:"255 255 255",cmyk:"0 0 0 0",pms:"White ink / substrate",chart:"0 WHITE",fg:"#000000",src:"confirmed"},
     {name:"Carbon",role:"Dark surface",hex:"#232323",rgb:"35 35 35",cmyk:"0 0 0 90",pms:"Black 7 C (approx.)",chart:"6 CHARCOAL",note:"Also #0B0B0B and #141414 for layered dark panels",fg:"#FFFFFF",src:"confirmed"},
     {name:"Steel",role:"Support",hex:"#A6A6A6",rgb:"166 166 166",cmyk:"0 0 0 40",pms:"Cool Gray 6 C (approx.)",chart:"3 OSU GREY",fg:"#000000",src:"confirmed"},
